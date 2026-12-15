@@ -12,7 +12,6 @@ import { BoundFunctionImpl, DEFAULT_FUNCTIONS, Functions } from "expression/func
 import { Context } from "expression/context";
 import {
     defaultLinkHandler,
-    executeCalendar,
     executeInline,
     executeList,
     executeTable,
@@ -32,7 +31,6 @@ import { Result } from "api/result";
 import { parseQuery } from "query/parse";
 import { tryOrPropagate } from "util/normalize";
 import { Query } from "query/query";
-import { DataviewCalendarRenderer } from "ui/views/calendar-view";
 import { markdownList, markdownTable, markdownTaskList } from "ui/export/markdown";
 
 /** Asynchronous API calls related to file / system IO. */
@@ -271,11 +269,6 @@ export class DataviewApi {
 
         const header = query.value.header;
         switch (header.type) {
-            case "calendar":
-                const cres = await executeCalendar(query.value, this.index, originFile ?? "", this.settings);
-                if (!cres.successful) return cres.cast();
-
-                return Result.success({ type: "calendar", values: cres.value.data });
             case "task":
                 const tasks = await executeTask(query.value, originFile ?? "", this.index, this.settings);
                 if (!tasks.successful) return tasks.cast();
@@ -331,8 +324,6 @@ export class DataviewApi {
                 return Result.success(this.markdownTable(result.value.headers, result.value.values, settings));
             case "task":
                 return Result.success(this.markdownTaskList(result.value.values, settings));
-            case "calendar":
-                return Result.failure("Cannot render calendar queries to markdown.");
         }
     }
 
@@ -428,18 +419,6 @@ export class DataviewApi {
                 break;
             case "table":
                 childComponent = createTableView(init, query as Query, filePath);
-
-                component.addChild(childComponent);
-                break;
-            case "calendar":
-                childComponent = new DataviewCalendarRenderer(
-                    query as Query,
-                    container,
-                    this.index,
-                    filePath,
-                    this.settings,
-                    this.app
-                );
 
                 component.addChild(childComponent);
                 break;
@@ -567,18 +546,9 @@ export type TableResult = { type: "table"; headers: string[]; values: Literal[][
 export type ListResult = { type: "list"; values: Literal[]; primaryMeaning: IdentifierMeaning };
 /** The result of executing a task query. */
 export type TaskResult = { type: "task"; values: Grouping<SListItem> };
-/** The result of executing a calendar query. */
-export type CalendarResult = {
-    type: "calendar";
-    values: {
-        date: DateTime;
-        link: Link;
-        value?: Literal[];
-    }[];
-};
 
 /** The result of executing a query of some sort. */
-export type QueryResult = TableResult | ListResult | TaskResult | CalendarResult;
+export type QueryResult = TableResult | ListResult | TaskResult;
 
 /** Settings when querying the dataview API. */
 export type QueryApiSettings = {

@@ -150,17 +150,7 @@ export const QUERY_LANGUAGE = P.createLanguage<QueryLanguageTypes>({
                             )
                         );
                     case "task":
-                        return P.succeed({ type });
-                    case "calendar":
-                        return P.whitespace.then(
-                            P.seqMap(q.namedField, field => {
-                                return {
-                                    type,
-                                    showId: true,
-                                    field,
-                                } as QueryHeader;
-                            })
-                        );
+                        return P.succeed<QueryHeader>({ type });
                     default:
                         return P.fail(`Unrecognized query type '${type}'`);
                 }

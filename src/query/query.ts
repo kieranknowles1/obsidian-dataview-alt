@@ -62,14 +62,7 @@ export interface TaskQuery {
     type: "task";
 }
 
-/** A query which renders a collection of notes in a calendar view. */
-export interface CalendarQuery {
-    type: "calendar";
-    /** The date field that we'll be grouping notes by for the calendar view */
-    field: NamedField;
-}
-
-export type QueryHeader = ListQuery | TableQuery | TaskQuery | CalendarQuery;
+export type QueryHeader = ListQuery | TableQuery | TaskQuery;
 
 /** A step which only retains rows whose 'clause' field is truthy. */
 export interface WhereStep {

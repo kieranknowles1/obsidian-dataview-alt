@@ -26,7 +26,7 @@ const DEV_PLUGIN_CONFIG = {
     ...BASE_CONFIG,
     output: {
         dir: "test-vault/.obsidian/plugins/dataview",
-        sourcemap: "inline",
+        sourcemap: false,
         format: "cjs",
         exports: "default",
         name: "Dataview (Development)",
@@ -46,7 +46,7 @@ const PROD_PLUGIN_CONFIG = {
     ...BASE_CONFIG,
     output: {
         dir: "build",
-        sourcemap: "inline",
+        sourcemap: false,
         sourcemapExcludeSources: true,
         format: "cjs",
         exports: "default",
@@ -60,7 +60,7 @@ const LIBRARY_CONFIG = {
     input: "src/index.ts",
     output: {
         dir: "lib",
-        sourcemap: true,
+        sourcemap: false,
         format: "cjs",
         name: "Dataview (Library)",
     },

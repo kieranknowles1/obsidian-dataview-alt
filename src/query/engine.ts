@@ -4,12 +4,11 @@
 import { FullIndex } from "data-index/index";
 import { Context, LinkHandler } from "expression/context";
 import { resolveSource, Datarow, matchingSourcePaths } from "data-index/resolver";
-import { DataObject, Link, Literal, Values, Grouping, Widgets } from "data-model/value";
-import { CalendarQuery, ListQuery, Query, QueryOperation, TableQuery } from "query/query";
+import { DataObject, Literal, Values, Grouping, Widgets } from "data-model/value";
+import { ListQuery, Query, QueryOperation, TableQuery } from "query/query";
 import { Result } from "api/result";
-import { Field, Fields } from "expression/field";
+import { Field } from "expression/field";
 import { QuerySettings } from "settings";
-import { DateTime } from "luxon";
 import { SListItem } from "data-model/serialized/markdown";
 
 function iden<T>(x: T): T {
@@ -465,43 +464,4 @@ export function defaultLinkHandler(index: FullIndex, origin: string): LinkHandle
             return !!realFile;
         },
     };
-}
-
-/** Execute a calendar-based query, returning the final results. */
-export async function executeCalendar(
-    query: Query,
-    index: FullIndex,
-    origin: string,
-    settings: QuerySettings
-): Promise<Result<CalendarExecution, string>> {
-    // Start by collecting all of the files that match the 'from' queries.
-    let fileset = await resolveSource(query.source, index, origin);
-    if (!fileset.successful) return Result.failure(fileset.error);
-
-    // Extract information about the origin page to add to the root context.
-    let rootContext = new Context(defaultLinkHandler(index, origin), settings, {
-        this: index.pages.get(origin)?.serialize(index) ?? {},
-    });
-
-    let targetField = (query.header as CalendarQuery).field.field;
-    let fields: Record<string, Field> = {
-        target: targetField,
-        link: Fields.indexVariable("file.link"),
-    };
-
-    return executeCoreExtract(fileset.value, rootContext, query.operations, fields).map(core => {
-        let data = core.data.map(p =>
-            iden({
-                date: p.data["target"] as DateTime,
-                link: p.data["link"] as Link,
-            })
-        );
-
-        return { core, data };
-    });
-}
-
-export interface CalendarExecution {
-    core: CoreExecution;
-    data: { date: DateTime; link: Link; value?: Literal[] }[];
 }
