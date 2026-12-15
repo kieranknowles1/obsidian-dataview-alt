@@ -38,7 +38,6 @@ import { tryOrPropagate } from "../util/normalize";
 import { parseField } from "../expression/parse";
 import { executeInline } from "../query/engine";
 import { Literal } from "../data-model/value";
-import { DataviewInlineApi } from "../api/inline-api";
 import { renderValue } from "./render";
 import { SyntaxNode } from "@lezer/common";
 
@@ -241,9 +240,7 @@ export function inlinePlugin(app: App, index: FullIndex, settings: DataviewSetti
 
             isInlineQuery(view: EditorView, start: number, end: number) {
                 const text = view.state.doc.sliceString(start, end);
-                const isInlineQuery =
-                    text.startsWith(settings.inlineQueryPrefix) || text.startsWith(settings.inlineJsQueryPrefix);
-                return isInlineQuery;
+                return text.startsWith(settings.inlineQueryPrefix)
             }
 
             inlineRender(view: EditorView) {
@@ -290,7 +287,6 @@ export function inlinePlugin(app: App, index: FullIndex, settings: DataviewSetti
                 const text = view.state.doc.sliceString(start, end);
                 let code: string = "";
                 let result: Literal = "";
-                const PREAMBLE: string = "const dataview=this;const dv=this;";
                 const el = createSpan({
                     cls: ["dataview", "dataview-inline"],
                 });
@@ -319,37 +315,6 @@ export function inlinePlugin(app: App, index: FullIndex, settings: DataviewSetti
                                 result = value;
                                 renderValue(app, result, el, currentFile.path, this.component, settings);
                             }
-                        }
-                    } else {
-                        result = "(disabled; enable in settings)";
-                        el.innerText = result;
-                    }
-                } else if (text.startsWith(settings.inlineJsQueryPrefix)) {
-                    if (settings.enableInlineDataviewJs) {
-                        code = text.substring(settings.inlineJsQueryPrefix.length).trim();
-                        try {
-                            // for setting the correct context for dv/dataview
-                            const myEl = createDiv();
-                            const dvInlineApi = new DataviewInlineApi(api, this.component, myEl, currentFile.path);
-                            if (code.includes("await")) {
-                                (evalInContext("(async () => { " + PREAMBLE + code + " })()") as Promise<any>).then(
-                                    (result: any) => {
-                                        renderValue(app, result, el, currentFile.path, this.component, settings);
-                                    }
-                                );
-                            } else {
-                                result = evalInContext(PREAMBLE + code);
-                                renderValue(app, result, el, currentFile.path, this.component, settings);
-                            }
-
-                            function evalInContext(script: string): any {
-                                return function () {
-                                    return eval(script);
-                                }.call(dvInlineApi);
-                            }
-                        } catch (e) {
-                            result = `Dataview (for inline JS query '${code}'): ${e}`;
-                            el.innerText = result;
                         }
                     } else {
                         result = "(disabled; enable in settings)";

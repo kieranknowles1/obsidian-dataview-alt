@@ -33,7 +33,6 @@ import { parseQuery } from "query/parse";
 import { tryOrPropagate } from "util/normalize";
 import { Query } from "query/query";
 import { DataviewCalendarRenderer } from "ui/views/calendar-view";
-import { DataviewJSRenderer } from "ui/views/js-view";
 import { markdownList, markdownTable, markdownTaskList } from "ui/export/markdown";
 
 /** Asynchronous API calls related to file / system IO. */
@@ -446,25 +445,6 @@ export class DataviewApi {
                 break;
         }
         childComponent.load();
-    }
-
-    /**
-     * Execute the given DataviewJS query, rendering results into the given container using the components lifecycle.
-     * See {@link execute} for general rendering semantics.
-     */
-    public async executeJs(
-        code: string,
-        container: HTMLElement,
-        component: Component | MarkdownPostProcessorContext,
-        filePath: string
-    ) {
-        if (isDataviewDisabled(filePath)) {
-            renderCodeBlock(container, code, "javascript");
-            return;
-        }
-        const renderer = new DataviewJSRenderer(this, code, container, filePath);
-        renderer.load();
-        component.addChild(renderer);
     }
 
     /** Render a dataview list of the given values. */

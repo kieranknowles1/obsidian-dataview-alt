@@ -2,7 +2,7 @@
 
 import { App, Component } from "obsidian";
 import { FullIndex } from "data-index";
-import { renderValue, renderErrorPre } from "ui/render";
+import { renderValue } from "ui/render";
 import type { DataviewApi, DataviewIOApi, QueryApiSettings, QueryResult } from "api/plugin-api";
 import { DataviewSettings, ExportSettings } from "settings";
 import { DataObject, Grouping, Link, Literal, Values, Widgets } from "data-model/value";
@@ -191,11 +191,6 @@ export class DataviewInlineApi {
         this.api.execute(source, this.container, this.component, this.currentFilePath);
     }
 
-    /** Execute a DataviewJS query and embed it into the current view. */
-    public async executeJs(code: string) {
-        this.api.executeJs(code, this.container, this.component, this.currentFilePath);
-    }
-
     /////////////
     // Utility //
     /////////////
@@ -310,64 +305,6 @@ export class DataviewInlineApi {
         return this.el("span", text, options);
     }
 
-    /**
-     * Render HTML from the output of a template "view" saved as a file in the vault.
-     * Takes a filename and arbitrary input data.
-     */
-    public async view(viewName: string, input: any) {
-        // Look for `${viewName}.js` first, then for `${viewName}/view.js`.
-        const simpleViewPath = `${viewName}.js`;
-        const complexViewPath = `${viewName}/view.js`;
-        let checkForCss = false;
-        let cssElement = undefined;
-        let viewFile = this.app.metadataCache.getFirstLinkpathDest(simpleViewPath, this.currentFilePath);
-        if (!viewFile) {
-            viewFile = this.app.metadataCache.getFirstLinkpathDest(complexViewPath, this.currentFilePath);
-            checkForCss = true;
-        }
-
-        if (!viewFile) {
-            renderErrorPre(
-                this.container,
-                `Dataview: custom view not found for '${simpleViewPath}' or '${complexViewPath}'.`
-            );
-            return;
-        }
-
-        if (checkForCss) {
-            // Check for optional CSS.
-            let cssFile = this.app.metadataCache.getFirstLinkpathDest(`${viewName}/view.css`, this.currentFilePath);
-            if (cssFile) {
-                let cssContents = await this.app.vault.read(cssFile);
-                cssContents += `\n/*# sourceURL=${location.origin}/${cssFile.path} */`;
-                cssElement = this.container.createEl("style", { text: cssContents, attr: { scope: " " } });
-            }
-        }
-
-        let contents = await this.app.vault.read(viewFile);
-        if (contents.contains("await")) contents = "(async () => { " + contents + " })()";
-        contents += `\n//# sourceURL=${viewFile.path}`;
-        let func = new Function("dv", "input", contents);
-
-        try {
-            // This may directly render, in which case it will likely return undefined or null.
-            let result = await Promise.resolve(func(this, input));
-            if (result)
-                await renderValue(
-                    this.app,
-                    result as any,
-                    this.container,
-                    this.currentFilePath,
-                    this.component,
-                    this.settings,
-                    true
-                );
-        } catch (ex) {
-            if (cssElement) this.container.removeChild(cssElement);
-            renderErrorPre(this.container, `Dataview: Failed to execute view '${viewFile.path}'.\n\n${ex}`);
-        }
-    }
-
     /** Render a dataview list of the given values. */
     public list(values?: any[] | DataArray<any>) {
         return this.api.list(values, this.container, this.component, this.currentFilePath);
@@ -404,25 +341,5 @@ export class DataviewInlineApi {
     /** Render at ask list directly to markdown, returning the markdown. */
     public markdownTaskList(values: Grouping<SListItem>, settings?: Partial<ExportSettings>) {
         return this.api.markdownTaskList(values, settings);
-    }
-}
-
-/**
- * Evaluate a script where 'this' for the script is set to the given context. Allows you to define global variables.
- */
-export function evalInContext(script: string, context: any): any {
-    return function () {
-        return eval(script);
-    }.call(context);
-}
-
-/**
- * Evaluate a script possibly asynchronously, if the script contains `async/await` blocks.
- */
-export async function asyncEvalInContext(script: string, context: any): Promise<any> {
-    if (script.includes("await")) {
-        return evalInContext("(async () => { " + script + " })()", context) as Promise<any>;
-    } else {
-        return Promise.resolve(evalInContext(script, context));
     }
 }

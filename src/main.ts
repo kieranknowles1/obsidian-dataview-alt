@@ -16,7 +16,6 @@ import { tryOrPropagate } from "util/normalize";
 import { DataviewApi, isDataviewDisabled } from "api/plugin-api";
 import { DataviewSettings, DEFAULT_QUERY_SETTINGS, DEFAULT_SETTINGS } from "settings";
 import { DataviewInlineRenderer } from "ui/views/inline-view";
-import { DataviewInlineJSRenderer } from "ui/views/js-view";
 import { currentLocale } from "util/locale";
 import { DateTime } from "luxon";
 import { DataviewInlineApi } from "api/inline-api";
@@ -65,13 +64,6 @@ export default class DataviewPlugin extends Plugin {
         // Dataview query language code blocks.
         this.registerPriorityCodeblockPostProcessor("dataview", -100, async (source: string, el, ctx) =>
             this.dataview(source, el, ctx, ctx.sourcePath)
-        );
-
-        // DataviewJS codeblocks.
-        this.registerPriorityCodeblockPostProcessor(
-            this.settings.dataviewJsKeyword,
-            -100,
-            async (source: string, el, ctx) => this.dataviewjs(source, el, ctx, ctx.sourcePath)
         );
 
         // Dataview inline queries.
@@ -161,21 +153,6 @@ export default class DataviewPlugin extends Plugin {
                 });
             })
         );
-
-        this.registerDataviewjsCodeHighlighting();
-        this.register(() => this.unregisterDataviewjsCodeHighlighting());
-    }
-
-    public registerDataviewjsCodeHighlighting(): void {
-        window.CodeMirror.defineMode(this.settings.dataviewJsKeyword, config =>
-            window.CodeMirror.getMode(config, "javascript")
-        );
-    }
-
-    public unregisterDataviewjsCodeHighlighting(): void {
-        window.CodeMirror.defineMode(this.settings.dataviewJsKeyword, config =>
-            window.CodeMirror.getMode(config, "null")
-        );
     }
 
     private debouncedRefresh: () => void = () => null;
@@ -237,17 +214,6 @@ export default class DataviewPlugin extends Plugin {
         this.api.execute(source, el, component, sourcePath);
     }
 
-    /** Generate a DataviewJS view running the given source in the given element. */
-    public async dataviewjs(
-        source: string,
-        el: HTMLElement,
-        component: Component | MarkdownPostProcessorContext,
-        sourcePath: string
-    ) {
-        el.style.overflowX = "auto";
-        this.api.executeJs(source, el, component, sourcePath);
-    }
-
     /** Render all dataview inline expressions in the given element. */
     public async dataviewInline(
         el: HTMLElement,
@@ -270,12 +236,7 @@ export default class DataviewPlugin extends Plugin {
                 continue;
 
             let text = codeblock.innerText.trim();
-            if (this.settings.inlineJsQueryPrefix.length > 0 && text.startsWith(this.settings.inlineJsQueryPrefix)) {
-                let code = text.substring(this.settings.inlineJsQueryPrefix.length).trim();
-                if (code.length == 0) continue;
-
-                component.addChild(new DataviewInlineJSRenderer(this.api, code, el, codeblock, sourcePath));
-            } else if (this.settings.inlineQueryPrefix.length > 0 && text.startsWith(this.settings.inlineQueryPrefix)) {
+            if (this.settings.inlineQueryPrefix.length > 0 && text.startsWith(this.settings.inlineQueryPrefix)) {
                 let potentialField = text.substring(this.settings.inlineQueryPrefix.length).trim();
                 if (potentialField.length == 0) continue;
 
@@ -342,26 +303,6 @@ class GeneralSettingsTab extends PluginSettingTab {
             );
 
         new Setting(this.containerEl)
-            .setName("Enable JavaScript queries")
-            .setDesc("Enable or disable executing DataviewJS queries.")
-            .addToggle(toggle =>
-                toggle
-                    .setValue(this.plugin.settings.enableDataviewJs)
-                    .onChange(async value => await this.plugin.updateSettings({ enableDataviewJs: value }))
-            );
-
-        new Setting(this.containerEl)
-            .setName("Enable inline JavaScript queries")
-            .setDesc(
-                "Enable or disable executing inline DataviewJS queries. Requires that DataviewJS queries are enabled."
-            )
-            .addToggle(toggle =>
-                toggle
-                    .setValue(this.plugin.settings.enableInlineDataviewJs)
-                    .onChange(async value => await this.plugin.updateSettings({ enableInlineDataviewJs: value }))
-            );
-
-        new Setting(this.containerEl)
             .setName("Enable inline field highlighting in reading view")
             .setDesc("Enables or disables visual highlighting / pretty rendering for inline fields in reading view.")
             .addToggle(toggle =>
@@ -383,23 +324,6 @@ class GeneralSettingsTab extends PluginSettingTab {
         new Setting(this.containerEl).setName("Codeblocks").setHeading();
 
         new Setting(this.containerEl)
-            .setName("DataviewJS keyword")
-            .setDesc(
-                "Keyword for DataviewJS blocks. Defaults to 'dataviewjs'. Reload required for changes to take effect."
-            )
-            .addText(text =>
-                text
-                    .setPlaceholder("dataviewjs")
-                    .setValue(this.plugin.settings.dataviewJsKeyword)
-                    .onChange(async value => {
-                        if (value.length == 0) return;
-                        this.plugin.unregisterDataviewjsCodeHighlighting();
-                        await this.plugin.updateSettings({ dataviewJsKeyword: value });
-                        this.plugin.registerDataviewjsCodeHighlighting();
-                    })
-            );
-
-        new Setting(this.containerEl)
             .setName("Inline query prefix")
             .setDesc("The prefix to inline queries (to mark them as Dataview queries). Defaults to '='.")
             .addText(text =>
@@ -410,20 +334,6 @@ class GeneralSettingsTab extends PluginSettingTab {
                         if (value.length == 0) return;
 
                         await this.plugin.updateSettings({ inlineQueryPrefix: value });
-                    })
-            );
-
-        new Setting(this.containerEl)
-            .setName("JavaScript inline query prefix")
-            .setDesc("The prefix to JavaScript inline queries (to mark them as DataviewJS queries). Defaults to '$='.")
-            .addText(text =>
-                text
-                    .setPlaceholder("$=")
-                    .setValue(this.plugin.settings.inlineJsQueryPrefix)
-                    .onChange(async value => {
-                        if (value.length == 0) return;
-
-                        await this.plugin.updateSettings({ inlineJsQueryPrefix: value });
                     })
             );
 

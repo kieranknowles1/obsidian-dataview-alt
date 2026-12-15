@@ -74,22 +74,14 @@ export const DEFAULT_EXPORT_SETTINGS: ExportSettings = {
 export interface DataviewSettings extends QuerySettings, ExportSettings {
     /** The prefix for inline queries by default. */
     inlineQueryPrefix: string;
-    /** The prefix for inline JS queries by default. */
-    inlineJsQueryPrefix: string;
     /** If true, inline queries are also evaluated in full codeblocks. */
     inlineQueriesInCodeblocks: boolean;
-    /** Enable or disable executing DataviewJS queries. */
-    enableDataviewJs: boolean;
     /** Enable or disable regular inline queries. */
     enableInlineDataview: boolean;
-    /** Enable or disable executing inline DataviewJS queries. */
-    enableInlineDataviewJs: boolean;
     /** Enable or disable rendering inline fields prettily in Reading View. */
     prettyRenderInlineFields: boolean;
     /** Enable or disable rendering inline fields prettily in Live Preview. */
     prettyRenderInlineFieldsInLivePreview: boolean;
-    /** The keyword for DataviewJS blocks. */
-    dataviewJsKeyword: string;
 }
 
 /** Default settings for dataview on install. */
@@ -98,13 +90,9 @@ export const DEFAULT_SETTINGS: DataviewSettings = {
     ...DEFAULT_EXPORT_SETTINGS,
     ...{
         inlineQueryPrefix: "=",
-        inlineJsQueryPrefix: "$=",
         inlineQueriesInCodeblocks: true,
         enableInlineDataview: true,
-        enableDataviewJs: false,
-        enableInlineDataviewJs: false,
         prettyRenderInlineFields: true,
         prettyRenderInlineFieldsInLivePreview: true,
-        dataviewJsKeyword: "dataviewjs",
     },
 };
