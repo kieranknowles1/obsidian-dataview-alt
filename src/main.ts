@@ -18,7 +18,6 @@ import { DataviewSettings, DEFAULT_QUERY_SETTINGS, DEFAULT_SETTINGS } from "sett
 import { DataviewInlineRenderer } from "ui/views/inline-view";
 import { currentLocale } from "util/locale";
 import { DateTime } from "luxon";
-import { DataviewInlineApi } from "api/inline-api";
 import { replaceInlineFields } from "ui/views/inline-field";
 import {
     inlineFieldsField,
@@ -273,14 +272,6 @@ export default class DataviewPlugin extends Plugin {
     /** @deprecated Call the given callback when the dataview API has initialized. */
     public withApi(callback: (api: DataviewApi) => void) {
         callback(this.api);
-    }
-
-    /**
-     * Create an API element localized to the given path, with lifecycle management managed by the given component.
-     * The API will output results to the given HTML element.
-     */
-    public localApi(path: string, component: Component, el: HTMLElement): DataviewInlineApi {
-        return new DataviewInlineApi(this.api, component, el, path);
     }
 }
 
