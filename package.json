@@ -14,7 +14,8 @@
     "dev": "npx rollup --config rollup.config.js -w",
     "format": "npx prettier --write src",
     "lib": "npx rollup --config rollup.config.js --environment BUILD:lib",
-    "test": "npx jest"
+    "test": "npx jest",
+    "lint": "eslint src"
   },
   "keywords": [
     "obsidian",
@@ -51,12 +52,17 @@
     "@codemirror/state": "^6.0.1",
     "@codemirror/view": "^6.0.1",
     "emoji-regex": "^10.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "globals": "^17.15.0",
+    "jiti": "^2.7.0",
     "localforage": "^1.10.0",
     "luxon": "^3.2.0",
     "obsidian-calendar-ui": "^0.3.12",
     "papaparse": "^5.3.1",
     "parsimmon": "^1.18.0",
     "preact": "^10.6.5",
-    "remove-markdown": "^0.5.5"
+    "remove-markdown": "^0.5.5",
+    "typescript-eslint": "^8.76.0"
   }
 }

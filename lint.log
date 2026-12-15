@@ -1,0 +1,739 @@
+
+> obsidian-dataview@0.5.70 lint
+> eslint src
+
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\api\data-array.ts
+   11:45   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+   11:56   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+   14:48   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+   14:59   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  105:32   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  107:34   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  113:36   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  137:22   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  139:22   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  185:60   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  187:43   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  187:61   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  187:66   error    Unsafe member access [prop] on an `any` value                                                                                @typescript-eslint/no-unsafe-member-access
+  188:48   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  190:46   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  191:74   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  200:44   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  204:13   error    Unsafe argument of type `ProxyHandler<DataArrayImpl<any>>` assigned to a parameter of type `ProxyHandler<DataArrayImpl<T>>`  @typescript-eslint/no-unsafe-argument
+  209:20   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  212:24   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  214:51   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  224:9    error    Unsafe return of type `DataArray<any>` from function with return type `DataArray<T>`                                         @typescript-eslint/no-unsafe-return
+  238:27   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  238:54   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  249:15   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  249:42   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  252:9    error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  252:16   error    This assertion is unnecessary since the receiver accepts the original type of the expression                                 @typescript-eslint/no-unnecessary-type-assertion
+  252:24   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  256:9    error    Unsafe return of type `DataArray<any>` from function with return type `DataArray<T>`                                         @typescript-eslint/no-unsafe-return
+  260:9    error    Unsafe return of type `DataArray<any>` from function with return type `DataArray<T>`                                         @typescript-eslint/no-unsafe-return
+  264:9    error    Unsafe return of type `DataArray<any>` from function with return type `DataArray<T>`                                         @typescript-eslint/no-unsafe-return
+  276:14   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  281:22   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  281:49   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  300:46   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  303:27   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  304:36   error    Unsafe assignment of an `any` value                                                                                          @typescript-eslint/no-unsafe-assignment
+  307:32   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  307:50   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  308:32   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  308:50   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  312:9    error    Unsafe return of type `DataArray<any>` from function with return type `DataArray<T>`                                         @typescript-eslint/no-unsafe-return
+  312:41   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  322:46   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  325:32   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  326:32   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  347:27   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  347:47   error    Unsafe argument of type `any` assigned to a parameter of type `T[]`                                                          @typescript-eslint/no-unsafe-argument
+  349:30   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  349:58   error    Unsafe argument of type `any` assigned to a parameter of type `T[]`                                                          @typescript-eslint/no-unsafe-argument
+  351:45   error    Unsafe assignment of type `DataArray<any>` to a variable of type `DataArray<T>`                                              @typescript-eslint/no-unsafe-assignment
+  358:37   error    Unsafe assignment of type `DataArray<any>` to a variable of type `DataArray<T>`                                              @typescript-eslint/no-unsafe-assignment
+  365:13   error    Unsafe return of type `DataArray<any>` from function with return type `DataArray<Ingrouped<U, T>>`                           @typescript-eslint/no-unsafe-return
+  366:17   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  367:21   error    Unsafe assignment of an `any` value                                                                                          @typescript-eslint/no-unsafe-assignment
+  367:32   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  367:37   error    Unsafe member access .key on an `any` value                                                                                  @typescript-eslint/no-unsafe-member-access
+  368:42   error    Unsafe argument of type `any` assigned to a parameter of type `unknown[] | DataArray<unknown>`                               @typescript-eslint/no-unsafe-argument
+  368:48   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  368:53   error    Unsafe member access .rows on an `any` value                                                                                 @typescript-eslint/no-unsafe-member-access
+  368:82   error    Unsafe argument of type `any` assigned to a parameter of type `ArrayFunc<unknown, unknown>`                                  @typescript-eslint/no-unsafe-argument
+  368:89   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  368:94   error    Unsafe argument of type `any` assigned to a parameter of type `ArrayComparator<unknown> | undefined`                         @typescript-eslint/no-unsafe-argument
+  368:108  warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  369:22   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  372:13   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  372:33   error    Unsafe argument of type `any` assigned to a parameter of type `ArrayFunc<T, U>`                                              @typescript-eslint/no-unsafe-argument
+  372:40   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  372:60   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  378:41   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  382:45   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  386:13   error    Unsafe assignment of type `any[]` to a variable of type `T[]`                                                                @typescript-eslint/no-unsafe-assignment
+  386:44   error    Unsafe member access .value on an `any` value                                                                                @typescript-eslint/no-unsafe-member-access
+  388:28   error    Unsafe argument of type `any` assigned to a parameter of type `U`                                                            @typescript-eslint/no-unsafe-argument
+  388:52   error    Unsafe member access .key on an `any` value                                                                                  @typescript-eslint/no-unsafe-member-access
+  388:57   error    Unsafe argument of type `any` assigned to a parameter of type `U`                                                            @typescript-eslint/no-unsafe-argument
+  388:77   error    Unsafe member access .key on an `any` value                                                                                  @typescript-eslint/no-unsafe-member-access
+  389:29   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  389:49   error    Unsafe member access .value on an `any` value                                                                                @typescript-eslint/no-unsafe-member-access
+  405:50   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  405:56   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  409:9    error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  412:9    error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  415:39   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  416:21   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  418:17   error    Unsafe assignment of an `any` value                                                                                          @typescript-eslint/no-unsafe-assignment
+  418:31   error    Unsafe member access [key] on an `any` value                                                                                 @typescript-eslint/no-unsafe-member-access
+  428:41   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  429:21   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  431:17   error    Unsafe assignment of an `any` value                                                                                          @typescript-eslint/no-unsafe-assignment
+  431:31   error    Unsafe member access [key] on an `any` value                                                                                 @typescript-eslint/no-unsafe-member-access
+  440:43   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  442:20   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  442:35   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  445:17   error    Unsafe assignment of an `any` value                                                                                          @typescript-eslint/no-unsafe-assignment
+  446:17   error    Unsafe assignment of an `any` value                                                                                          @typescript-eslint/no-unsafe-assignment
+  446:30   error    Unsafe member access [key] on an `any` value                                                                                 @typescript-eslint/no-unsafe-member-access
+  461:15   error    Unsafe argument of type `any` assigned to a parameter of type `T`                                                            @typescript-eslint/no-unsafe-argument
+  461:42   error    Unsafe argument of type `any[]` assigned to a parameter of type `T[]`                                                        @typescript-eslint/no-unsafe-argument
+  466:9    error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  466:45   error    Unsafe return of a value of type `any`                                                                                       @typescript-eslint/no-unsafe-return
+  474:25   error    Unsafe spread of an `any[]` array type                                                                                       @typescript-eslint/no-unsafe-argument
+  478:25   error    Unsafe spread of an `any[]` array type                                                                                       @typescript-eslint/no-unsafe-argument
+  482:9    error    Unsafe return of a value of type `any[]`                                                                                     @typescript-eslint/no-unsafe-return
+  482:23   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  495:8    error    ES2015 module syntax is preferred over namespaces                                                                            @typescript-eslint/no-namespace
+  504:31   error    Unsafe return of type `DataArray<any>` from function with return type `DataArray<T>`                                         @typescript-eslint/no-unsafe-return
+  512:38   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  512:61   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+  519:31   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\api\inline-api.ts
+  121:45  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  126:38  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  191:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  196:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  207:23  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  207:39  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  212:25  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  212:48  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  212:61  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  217:56  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  252:27  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  265:23  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  265:31  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  266:36  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                             @typescript-eslint/no-unsafe-argument
+  266:39  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                             @typescript-eslint/no-unsafe-argument
+  270:21  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  270:29  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  281:15  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  284:40  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                             @typescript-eslint/no-unsafe-argument
+  287:59  error    Unsafe assignment of an `any` value                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  291:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  296:40  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  304:28  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  309:23  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  317:48  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  343:30  error    Creating and attaching "style" elements is not allowed. For loading CSS, use a "styles.css" file instead, which Obsidian loads for you                              obsidianmd/no-forbidden-elements
+  350:20  error    Implied eval. Do not use the Function constructor to create functions                                                                                               @typescript-eslint/no-implied-eval
+  350:20  error    [no-new-func] Using the `Function` constructor is dangerous because it executes arbitrary code, similar to `eval()`                                                 obsidianmd/rule-custom-message
+  354:17  error    Unsafe assignment of an `any` value                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  354:48  error    Unsafe call of a `Function` typed value                                                                                                                             @typescript-eslint/no-unsafe-call
+  358:21  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                             @typescript-eslint/no-unsafe-argument
+  358:21  error    This assertion is unnecessary since it does not change the type of the expression                                                                                   @typescript-eslint/no-unnecessary-type-assertion
+  358:31  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  372:26  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  372:44  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  377:46  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  377:66  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  393:18  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  393:38  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  400:34  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  400:52  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  400:59  error    Explicit undefined is unnecessary on an optional parameter                                                                                                          @typescript-eslint/no-duplicate-type-constituents
+  413:56  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  413:62  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  415:9   error    Unsafe return of a value of type `any`                                                                                                                              @typescript-eslint/no-unsafe-return
+  415:16  error    `eval` can be harmful                                                                                                                                               no-eval
+  422:67  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  422:81  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  424:88  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\api\plugin-api.ts
+   51:58   error    Invalid type "string | Link" of template literal expression                                                                                                                                                                                                                                                                                 @typescript-eslint/restrict-template-expressions
+  108:15   error    Unexpected aliasing of 'this' to local variable                                                                                                                                                                                                                                                                                             @typescript-eslint/no-this-alias
+  129:13   error    There is no `cause` attached to the symptom error being thrown                                                                                                                                                                                                                                                                              preserve-caught-error
+  165:59   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  165:64   error    Unsafe member access [key] on an `any` value                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unsafe-member-access
+  165:86   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  179:43   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  186:52   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  186:65   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  191:56   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  228:27   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  241:23   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  241:31   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  242:36   error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  242:39   error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  242:42   error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+  246:21   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  246:29   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  276:17   error    Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  281:17   error    Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  288:17   error    Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  302:17   error    Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  422:55   error    This assertion is unnecessary since it does not change the type of the expression                                                                                                                                                                                                                                                           @typescript-eslint/no-unnecessary-type-assertion
+  426:55   error    This assertion is unnecessary since it does not change the type of the expression                                                                                                                                                                                                                                                           @typescript-eslint/no-unnecessary-type-assertion
+  431:56   error    This assertion is unnecessary since it does not change the type of the expression                                                                                                                                                                                                                                                           @typescript-eslint/no-unnecessary-type-assertion
+  437:21   error    This assertion is unnecessary since it does not change the type of the expression                                                                                                                                                                                                                                                           @typescript-eslint/no-unnecessary-type-assertion
+  472:17   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  472:35   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  482:28   warning  Use 'container.createDiv()' instead of 'container.createEl("div")'                                                                                                                                                                                                                                                                          obsidianmd/prefer-create-el
+  495:17   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  495:37   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  505:28   warning  Use 'container.createDiv()' instead of 'container.createEl("div")'                                                                                                                                                                                                                                                                          obsidianmd/prefer-create-el
+  525:100  error    Unsafe argument of type `any` assigned to a parameter of type `string`                                                                                                                                                                                                                                                                      @typescript-eslint/no-unsafe-argument
+  525:102  error    Unsafe member access .path on an `any` value                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unsafe-member-access
+  528:29   warning  Use 'container.createDiv()' instead of 'container.createEl("div")'                                                                                                                                                                                                                                                                          obsidianmd/prefer-create-el
+  540:16   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  556:17   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  556:37   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  563:39   error    Unsafe argument of type `any[][]` assigned to a parameter of type `Literal[][]`                                                                                                                                                                                                                                                             @typescript-eslint/no-unsafe-argument
+  563:49   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  567:33   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  567:51   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  571:29   error    Unsafe argument of type `any[]` assigned to a parameter of type `Literal[]`                                                                                                                                                                                                                                                                 @typescript-eslint/no-unsafe-argument
+  571:39   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  580:33   error    This assertion is unnecessary since the receiver accepts the original type of the expression                                                                                                                                                                                                                                                @typescript-eslint/no-unnecessary-type-assertion
+  580:43   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\api\result.ts
+  18:24  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  22:9   error    Unsafe return of a value of type `any`             @typescript-eslint/no-unsafe-return
+  22:34  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  30:9   error    Unsafe return of a value of type `any`             @typescript-eslint/no-unsafe-return
+  30:24  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  47:24  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  51:24  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  59:9   error    Unsafe return of a value of type `any`             @typescript-eslint/no-unsafe-return
+  59:37  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  67:9   error    Unsafe return of a value of type `any`             @typescript-eslint/no-unsafe-return
+  67:24  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  79:8   error    ES2015 module syntax is preferred over namespaces  @typescript-eslint/no-namespace
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\common.ts
+  5:39  error  Unnecessary escape character: \.  no-useless-escape
+  5:43  error  Unnecessary escape character: \?  no-useless-escape
+  5:50  error  Unnecessary escape character: \[  no-useless-escape
+  5:54  error  Unnecessary escape character: \{  no-useless-escape
+  5:56  error  Unnecessary escape character: \}  no-useless-escape
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\inline-field.ts
+  161:23  error  Unnecessary escape character: \*  no-useless-escape
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\markdown-file.ts
+   72:50  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+   72:71  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  105:15  error    Unsafe assignment of an `any` value                                                           @typescript-eslint/no-unsafe-assignment
+  116:50  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  146:30  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  146:30  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  274:32  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  274:32  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  274:32  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  297:20  error    Redundant double negation                                                                     no-extra-boolean-cast
+  327:41  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  333:31  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  333:46  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  342:50  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  391:38  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  391:38  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  412:47  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  412:47  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  413:30  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  413:30  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  413:55  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  413:55  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\persister.ts
+  41:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:25  error    Unsafe assignment of an `any` value       @typescript-eslint/no-unsafe-assignment
+  52:13  error    Unsafe assignment of an `any` value       @typescript-eslint/no-unsafe-assignment
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\web-worker\import-entry.ts
+  17:13  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
+  18:37  error    Unsafe argument of type `any` assigned to a parameter of type `string`                                                                                    @typescript-eslint/no-unsafe-argument
+  18:43  error    Unsafe argument of type `any` assigned to a parameter of type `string`                                                                                    @typescript-eslint/no-unsafe-argument
+  18:53  error    Unsafe argument of type `any` assigned to a parameter of type `FileStats`                                                                                 @typescript-eslint/no-unsafe-argument
+  18:59  error    Unsafe argument of type `any` assigned to a parameter of type `CachedMetadata | undefined`                                                                @typescript-eslint/no-unsafe-argument
+  19:10  error    Unsafe call of an `any` typed value                                                                                                                       @typescript-eslint/no-unsafe-call
+  19:25  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
+  19:32  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
+  19:47  error    Unsafe member access .path on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
+  19:53  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
+  21:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console  obsidianmd/rule-custom-message
+  22:10  error    Unsafe call of an `any` typed value                                                                                                                       @typescript-eslint/no-unsafe-call
+  22:25  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
+  23:13  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
+  23:28  error    Unsafe member access .path on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
+  25:59  error    Unsafe member access .path on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\web-worker\import-manager.ts
+   8:25  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  36:51  error    Unsafe argument of type `any` assigned to a parameter of type `string`                                                                                              @typescript-eslint/no-unsafe-argument
+  36:60  error    Unsafe member access .path on an `any` value                                                                                                                        @typescript-eslint/no-unsafe-member-access
+  36:94  error    Unsafe member access .result on an `any` value                                                                                                                      @typescript-eslint/no-unsafe-member-access
+  69:40  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  86:56  error    Unsafe member access ["$error"] on an `any` value                                                                                                                   @typescript-eslint/no-unsafe-member-access
+  96:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-index\index.ts
+   84:30  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   85:64  error    Unsafe spread of an `any[]` array type                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unsafe-argument
+  100:52  error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+  106:28  error    This assertion is unnecessary since it does not change the type of the expression                                                                                                                                                                                                                                                           @typescript-eslint/no-unnecessary-type-assertion
+  119:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                                                                                                                                                          @typescript-eslint/no-floating-promises
+  131:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                                                                                                                                                    obsidianmd/rule-custom-message
+  153:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                                                                                                                                                    obsidianmd/rule-custom-message
+  162:13  error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                                                                                                                                                    obsidianmd/rule-custom-message
+  219:13  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                                                                                                                                                          @typescript-eslint/no-floating-promises
+  291:8   error    ES2015 module syntax is preferred over namespaces                                                                                                                                                                                                                                                                                           @typescript-eslint/no-namespace
+  352:36  warning  Unexpected use of 'fetch'. Use the built-in `requestUrl` function instead of `fetch` for network requests in Obsidian                                                                                                                                                                                                                       no-restricted-globals
+  360:61  error    Unsafe member access .stack on an `any` value                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unsafe-member-access
+  368:18  warning  'ex' is defined but never used. Allowed unused caught errors must match /^_/u                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  427:29  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  427:35  error    Unsafe member access .internalPlugins on an `any` value                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-member-access
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-index\resolver.ts
+  37:13  error  Unexpected lexical declaration in case block         no-case-declarations
+  78:73  error  Invalid type "never" of template literal expression  @typescript-eslint/restrict-template-expressions
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-index\source.ts
+  62:8  error  ES2015 module syntax is preferred over namespaces  @typescript-eslint/no-namespace
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\markdown.ts
+   85:33  error    This assertion is unnecessary since it does not change the type of the expression                                                                         @typescript-eslint/no-unnecessary-type-assertion
+   85:33  error    Forbidden extra non-null assertion                                                                                                                        @typescript-eslint/no-extra-non-null-assertion
+  126:21  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
+  151:30  error    Unsafe member access .file on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
+  156:20  error    Unsafe member access [key] on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
+  159:9   error    Unsafe return of a value of type `any`                                                                                                                    @typescript-eslint/no-unsafe-return
+  269:13  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
+  269:56  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
+  325:13  error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console  obsidianmd/rule-custom-message
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\serialized\markdown.ts
+  32:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  91:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\transferable.ts
+   5:8   error    ES2015 module syntax is preferred over namespaces                                                               @typescript-eslint/no-namespace
+   7:41  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+   7:47  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  19:40  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                         @typescript-eslint/no-unsafe-argument
+  31:21  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+  37:58  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+  39:47  error    Unsafe return of a value of type `any`                                                                          @typescript-eslint/no-unsafe-return
+  41:54  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+  43:17  error    Unexpected lexical declaration in case block                                                                    no-case-declarations
+  43:44  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  44:73  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+  50:41  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  50:47  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  64:42  error    Unsafe return of a value of type `any`                                                                          @typescript-eslint/no-unsafe-return
+  67:38  error    Unsafe member access ["___transfer-type"] on an `any` value                                                     @typescript-eslint/no-unsafe-member-access
+  69:25  error    Unexpected lexical declaration in case block                                                                    no-case-declarations
+  69:29  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+  69:59  error    Unsafe member access .options on an `any` value                                                                 @typescript-eslint/no-unsafe-member-access
+  70:25  error    Unexpected lexical declaration in case block                                                                    no-case-declarations
+  70:29  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+  70:40  error    This assertion is unnecessary since it does not change the type of the expression                               @typescript-eslint/no-unnecessary-type-assertion
+  70:59  error    Unsafe member access .value on an `any` value                                                                   @typescript-eslint/no-unsafe-member-access
+  70:69  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  72:52  error    Unsafe argument of type `any` assigned to a parameter of type `DateObjectUnits`                                 @typescript-eslint/no-unsafe-argument
+  72:64  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+  72:79  error    Unsafe member access .zone on an `any` value                                                                    @typescript-eslint/no-unsafe-member-access
+  74:52  error    Unsafe argument of type `any` assigned to a parameter of type `DurationLikeObject`                              @typescript-eslint/no-unsafe-argument
+  74:71  error    Unsafe member access .value on an `any` value                                                                   @typescript-eslint/no-unsafe-member-access
+  76:48  error    Unsafe argument of type `any` assigned to a parameter of type `Record<string, any>`                             @typescript-eslint/no-unsafe-argument
+  76:67  error    Unsafe member access .value on an `any` value                                                                   @typescript-eslint/no-unsafe-member-access
+  78:81  error    Unsafe member access ["___transfer-type"] on an `any` value                                                     @typescript-eslint/no-unsafe-member-access
+  82:40  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  83:51  error    Unsafe argument of type `any` assigned to a parameter of type `{ [s: string]: unknown; } | ArrayLike<unknown>`  @typescript-eslint/no-unsafe-argument
+  83:66  error    Unsafe assignment of an `any` value                                                                             @typescript-eslint/no-unsafe-assignment
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\value.ts
+   31:7   error    The `Function` type accepts any function-like value.
+Prefer explicitly defining any function parameters and return type  @typescript-eslint/no-unsafe-function-type
+   60:7   error    The `Function` type accepts any function-like value.
+Prefer explicitly defining any function parameters and return type  @typescript-eslint/no-unsafe-function-type
+   65:7   warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   87:8   error    ES2015 module syntax is preferred over namespaces                                                                        @typescript-eslint/no-namespace
+   90:16  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   94:33  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                  @typescript-eslint/no-unsafe-argument
+  114:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  159:83  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                  @typescript-eslint/no-unsafe-argument
+  163:58  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                  @typescript-eslint/no-unsafe-argument
+  204:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  205:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  206:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  209:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  213:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  236:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  237:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  237:41  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  239:56  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                  @typescript-eslint/no-unsafe-argument
+  244:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  245:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  245:56  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  246:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  247:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  251:17  error    Unexpected lexical declaration in case block                                                                             no-case-declarations
+  255:54  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                  @typescript-eslint/no-unsafe-argument
+  268:33  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  269:26  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                  @typescript-eslint/no-unsafe-argument
+  311:61  error    Unsafe assignment of an `any` value                                                                                      @typescript-eslint/no-unsafe-assignment
+  318:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  322:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  326:33  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  330:37  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  334:33  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  338:34  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  338:47  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  342:36  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  346:33  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  350:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  354:33  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  363:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  363:63  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  377:37  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  377:50  error    The `Function` type accepts any function-like value.
+Prefer explicitly defining any function parameters and return type  @typescript-eslint/no-unsafe-function-type
+  386:8   error    ES2015 module syntax is preferred over namespaces                                                                        @typescript-eslint/no-namespace
+  472:53  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  493:39  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  612:8   error    ES2015 module syntax is preferred over namespaces                                                                        @typescript-eslint/no-namespace
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\expression\binaryop.ts
+  16:7   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  25:43  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  25:48  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  68:69  error    'left' may use Object's default stringification format ('[object Object]') when stringified   @typescript-eslint/no-base-to-string
+  68:69  error    Invalid type "Literal" of template literal expression                                         @typescript-eslint/restrict-template-expressions
+  69:75  error    'right' may use Object's default stringification format ('[object Object]') when stringified  @typescript-eslint/no-base-to-string
+  69:75  error    Invalid type "Literal" of template literal expression                                         @typescript-eslint/restrict-template-expressions
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\expression\context.ts
+   36:61  error  A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+   72:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+   80:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+   99:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  104:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  106:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  113:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  122:45  error  Unsafe member access .message on an `any` value                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unsafe-member-access
+  126:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  127:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  134:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  137:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  143:17  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+  154:25  error  Unexpected lexical declaration in case block                                                                                                                                                                                                                                                                                                no-case-declarations
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\expression\field.ts
+  88:8   error  ES2015 module syntax is preferred over namespaces                                             @typescript-eslint/no-namespace
+  98:16  error  This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\expression\functions.ts
+  104:87  error    'arg' may use Object's default stringification format ('[object Object]') when stringified                                                                                                                                                                                                                                                  @typescript-eslint/no-base-to-string
+  104:87  error    Invalid type "Literal" of template literal expression                                                                                                                                                                                                                                                                                       @typescript-eslint/restrict-template-expressions
+  113:47  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  124:58  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  131:51  error    Unsafe spread of an `any[]` array type                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unsafe-argument
+  157:8   error    ES2015 module syntax is preferred over namespaces                                                                                                                                                                                                                                                                                           @typescript-eslint/no-namespace
+  178:8   error    ES2015 module syntax is preferred over namespaces                                                                                                                                                                                                                                                                                           @typescript-eslint/no-namespace
+  275:42  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  275:48  error    Unsafe member access .file on an `any` value                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unsafe-member-access
+  276:17  error    Unsafe return of a value of type `any`                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unsafe-return
+  276:37  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  276:43  error    Unsafe member access .file on an `any` value                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unsafe-member-access
+  397:67  error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+  405:67  error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+  415:36  error    Unsafe assignment of an `any` value                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unsafe-assignment
+  415:44  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  421:41  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  421:51  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  421:61  error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+  433:36  error    Unsafe assignment of an `any` value                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unsafe-assignment
+  433:44  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  439:41  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  439:51  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  439:61  error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+  541:21  error    Unsafe assignment of an `any` value                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unsafe-assignment
+  541:28  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  542:21  error    Unsafe assignment of an `any` value                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unsafe-assignment
+  542:28  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  544:62  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  544:89  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  549:62  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  549:89  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  582:22  warning  'ex' is defined but never used. Allowed unused caught errors must match /^_/u                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  583:17  error    There is no `cause` attached to the symptom error being thrown                                                                                                                                                                                                                                                                              preserve-caught-error
+  708:20  error    Using `join()` for a.map(e => display(ctx, e)) may use Object's default stringification format ('[object Object]') when stringified                                                                                                                                                                                                         @typescript-eslint/no-base-to-string
+  764:17  error    Unsafe assignment of an `any` value                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unsafe-assignment
+  764:25  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  809:83  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  809:83  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  815:84  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  815:84  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  821:84  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  821:84  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  826:85  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-argument
+  826:85  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  836:53  error    Unsafe return of a value of type `any[]`                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unsafe-return
+  836:66  error    Unsafe return of a value of type `any`                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unsafe-return
+  836:66  error    Unsafe call of a `Function` typed value                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unsafe-call
+  863:13  error    Unsafe return of a value of type `any[]`                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unsafe-return
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\expression\parse.ts
+  127:17  error    Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  127:26  error    Unsafe call of an `any` typed value             @typescript-eslint/no-unsafe-call
+  127:35  warning  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+  127:40  error    Unsafe member access ._ on an `any` value       @typescript-eslint/no-unsafe-member-access
+  128:25  error    Unsafe member access .status on an `any` value  @typescript-eslint/no-unsafe-member-access
+  128:33  error    Unsafe return of a value of type `any`          @typescript-eslint/no-unsafe-return
+  131:21  error    Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  131:28  error    Unsafe call of an `any` typed value             @typescript-eslint/no-unsafe-call
+  131:41  error    Unsafe member access .value on an `any` value   @typescript-eslint/no-unsafe-member-access
+  131:56  warning  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+  131:61  error    Unsafe member access ._ on an `any` value       @typescript-eslint/no-unsafe-member-access
+  131:77  error    Unsafe member access .index on an `any` value   @typescript-eslint/no-unsafe-member-access
+  132:27  error    Unsafe member access .status on an `any` value  @typescript-eslint/no-unsafe-member-access
+  132:35  error    Unsafe return of a value of type `any`          @typescript-eslint/no-unsafe-return
+  134:17  error    Unsafe assignment of an `any` value             @typescript-eslint/no-unsafe-assignment
+  137:13  error    Unsafe return of a value of type `any`          @typescript-eslint/no-unsafe-return
+  260:83  error    Unnecessary escape character: \[                no-useless-escape
+  274:26  error    Unnecessary escape character: \[                no-useless-escape
+  353:67  error    Unnecessary escape character: \/                no-useless-escape
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\main.ts
+   47:9   error    Unsafe assignment of an `any` value                                                                                                                                                                        @typescript-eslint/no-unsafe-assignment
+   47:25  warning  Using `Object.assign` with an non-empty target object can lead to unexpected behaviour as it will overwrite the  target object                                                                             obsidianmd/object-assign
+   82:13  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
+  110:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
+  119:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
+  122:17  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
+  131:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
+  150:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                   obsidianmd/rule-custom-message
+  192:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                   obsidianmd/rule-custom-message
+  236:9   error    Avoid setting styles directly via `element.style.overflowX`. Use CSS classes for better theming and maintainability. Use the `setCssProps` function if the CSS properties need to change dynamically       obsidianmd/no-static-styles-assignment
+  237:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
+  247:9   error    Avoid setting styles directly via `element.style.overflowX`. Use CSS classes for better theming and maintainability. Use the `setCssProps` function if the CSS properties need to change dynamically       obsidianmd/no-static-styles-assignment
+  248:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
+  284:38  warning  Use 'el.createDiv()' instead of 'el.createEl("div")'                                                                                                                                                       obsidianmd/prefer-create-el
+  327:7   warning  This PluginSettingTab does not implement getSettingDefinitions(); its settings will not appear in Obsidian's settings search for users on 1.13.0 or later. Consider adopting the declarative settings API  obsidianmd/settings-tab/prefer-setting-definitions
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\query\engine.ts
+   57:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+   68:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+   69:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+  107:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+  114:32  error  'limiting.value' may use Object's default stringification format ('[object Object]') when stringified                                                          @typescript-eslint/no-base-to-string
+  114:32  error  Invalid type "string | boolean | Function | Link | DataObject | DateTime | Duration | Literal[] | HTMLElement | Widget | null" of template literal expression  @typescript-eslint/restrict-template-expressions
+  120:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+  143:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+  171:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+  377:13  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
+  410:17  error  Unsafe assignment of an `any` value                                                                                                                            @typescript-eslint/no-unsafe-assignment
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\query\parse.ts
+   51:17  error    Unsafe assignment of an `any` value                                                           @typescript-eslint/no-unsafe-assignment
+   51:26  error    Unsafe call of an `any` typed value                                                           @typescript-eslint/no-unsafe-call
+   51:35  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+   51:40  error    Unsafe member access ._ on an `any` value                                                     @typescript-eslint/no-unsafe-member-access
+   52:25  error    Unsafe member access .status on an `any` value                                                @typescript-eslint/no-unsafe-member-access
+   52:33  error    Unsafe return of a value of type `any`                                                        @typescript-eslint/no-unsafe-return
+   54:13  error    Unsafe return of a value of type `any`                                                        @typescript-eslint/no-unsafe-return
+   54:63  error    Unsafe member access .value on an `any` value                                                 @typescript-eslint/no-unsafe-member-access
+   54:89  error    Unsafe argument of type `any` assigned to a parameter of type `number | undefined`            @typescript-eslint/no-unsafe-argument
+   54:96  error    Unsafe member access .index on an `any` value                                                 @typescript-eslint/no-unsafe-member-access
+  165:67  error    Invalid type "never" of template literal expression                                           @typescript-eslint/restrict-template-expressions
+  172:20  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  180:24  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  185:20  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  189:20  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  193:20  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\query\query.ts
+  28:8   error  ES2015 module syntax is preferred over namespaces                                  @typescript-eslint/no-namespace
+  30:16  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\test\data\transferable.test.ts
+  23:5   error    Unsafe return of a value of type `any`    @typescript-eslint/no-unsafe-return
+  26:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\test\function\meta.test.ts
+   5:5  warning  Expected an assignment or function call and instead saw an expression                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-expressions
+   5:5  error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+  17:5  warning  Expected an assignment or function call and instead saw an expression                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-expressions
+  17:5  error    A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\test\markdown\parse.file.test.ts
+   6:44  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+   7:46  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+   7:64  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+   8:46  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+   8:66  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  10:28  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  10:61  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  12:28  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  12:56  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  14:28  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  14:57  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\test\parse\parse.expression.test.ts
+  224:16  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\typings\obsidian-ex.d.ts
+   8:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  25:72  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\typings\workers.d.ts
+  2:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\export\markdown.ts
+   66:21  error  Unsafe argument of type `any` assigned to a parameter of type `Literal`  @typescript-eslint/no-unsafe-argument
+  115:39  error  Unsafe argument of type `any` assigned to a parameter of type `Literal`  @typescript-eslint/no-unsafe-argument
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\lp-render.ts
+   43:1    warning  '@lezer/common' should be listed in the project's dependencies. Run 'npm i -S @lezer/common' to add it                                                              import/no-extraneous-dependencies
+  101:62   error    'editorInfoField' requires Obsidian v0.16.0, but minAppVersion is 0.13.11. Raise minAppVersion to 0.16.0, or check that it exists before using it                   obsidianmd/no-unsupported-api
+  147:41   error    'editorLivePreviewField' requires Obsidian v0.13.21, but minAppVersion is 0.13.11. Raise minAppVersion to 0.13.21, or check that it exists before using it          obsidianmd/no-unsupported-api
+  205:58   error    'editorInfoField' requires Obsidian v0.16.0, but minAppVersion is 0.13.11. Raise minAppVersion to 0.16.0, or check that it exists before using it                   obsidianmd/no-unsupported-api
+  220:46   error    Prefer using the primitive `string` as a type name, rather than the upper-cased `String`                                                                            @typescript-eslint/no-wrapper-object-types
+  252:54   error    'editorInfoField' requires Obsidian v0.16.0, but minAppVersion is 0.13.11. Raise minAppVersion to 0.16.0, or check that it exists before using it                   obsidianmd/no-unsupported-api
+  292:21   error    The value assigned to 'result' is not used in subsequent statements                                                                                                 no-useless-assignment
+  315:73   error    'fieldValue' will use Object's default stringification format ('[object Object]') when stringified                                                                  @typescript-eslint/no-base-to-string
+  315:73   error    Invalid type "Field" of template literal expression                                                                                                                 @typescript-eslint/restrict-template-expressions
+  320:33   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  335:33   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  335:106  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  336:46   warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  337:41   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  337:58   error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                             @typescript-eslint/no-unsafe-argument
+  341:33   error    Unsafe assignment of an `any` value                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  342:33   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  345:69   warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  347:37   error    Unsafe return of a value of type `any`                                                                                                                              @typescript-eslint/no-unsafe-return
+  347:44   error    `eval` can be harmful                                                                                                                                               no-eval
+  362:46   error    Prefer using the primitive `string` as a type name, rather than the upper-cased `String`                                                                            @typescript-eslint/no-wrapper-object-types
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\markdown.tsx
+   56:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+   56:26  warning  `renderMarkdown` is deprecated. - use {@link MarkdownRenderer.render}                                                                                               @typescript-eslint/no-deprecated
+  164:41  error    Unsafe assignment of an `any` value                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  177:41  error    Unsafe assignment of an `any` value                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  222:66  error    Unexpected empty object pattern                                                                                                                                     no-empty-pattern
+  255:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  262:17  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\refreshable-view.ts
+  22:9   error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  35:13  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\render.ts
+   22:15  error    'MarkdownRenderer.render' requires Obsidian v1.3.5, but minAppVersion is 0.13.11. Raise minAppVersion to 1.3.5, or check that it exists before using it                         obsidianmd/no-unsupported-api
+   42:11  error    'MarkdownRenderer.render' requires Obsidian v1.3.5, but minAppVersion is 0.13.11. Raise minAppVersion to 1.3.5, or check that it exists before using it                         obsidianmd/no-unsupported-api
+  138:24  warning  Use 'createEl("a")' instead of 'document.createElement("a")'                                                                                                                    obsidianmd/prefer-create-el
+  163:21  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                         @typescript-eslint/no-unsafe-argument
+  180:24  warning  Use 'container.createSpan({ cls: ["dataview", "dataview-result-list-span"] })' instead of 'container.createEl("span", { cls: ["dataview", "dataview-result-list-span"] })'      obsidianmd/prefer-create-el
+  188:21  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                                         @typescript-eslint/no-unsafe-argument
+  231:24  warning  Use 'container.createSpan({ cls: ["dataview", "dataview-result-object-span"] })' instead of 'container.createEl("span", { cls: ["dataview", "dataview-result-object-span"] })'  obsidianmd/prefer-create-el
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\views\calendar-view.ts
+  69:15  error    Unexpected aliasing of 'this' to local variable                                                                              @typescript-eslint/no-this-alias
+  71:0   error    Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary                       eslint-comments/require-description
+  71:41  error    Disabling '@typescript-eslint/no-explicit-any' is not allowed                                                                eslint-comments/no-restricted-disable
+  72:13  error    Unsafe assignment of an `any` value                                                                                          @typescript-eslint/no-unsafe-assignment
+  72:35  error    Unsafe member access .container on an `any` value                                                                            @typescript-eslint/no-unsafe-member-access
+  85:17  error    Promise-returning function provided to property where a void return was expected                                             obsidianmd/no-misused-promises
+  97:57  warning  `getUnpinnedLeaf` is deprecated. - You should use {@link Workspace.getLeafgetLeaf(false)} instead which does the same thing  @typescript-eslint/no-deprecated
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\views\inline-field-live-preview.ts
+   84:39  error  'editorLivePreviewField' requires Obsidian v0.13.21, but minAppVersion is 0.13.11. Raise minAppVersion to 0.13.21, or check that it exists before using it          obsidianmd/no-unsupported-api
+   86:47  error  'editorInfoField' requires Obsidian v0.16.0, but minAppVersion is 0.13.11. Raise minAppVersion to 0.16.0, or check that it exists before using it                   obsidianmd/no-unsupported-api
+  119:41  error  'editorLivePreviewField' requires Obsidian v0.13.21, but minAppVersion is 0.13.11. Raise minAppVersion to 0.13.21, or check that it exists before using it          obsidianmd/no-unsupported-api
+  137:47  error  'editorInfoField' requires Obsidian v0.16.0, but minAppVersion is 0.13.11. Raise minAppVersion to 0.16.0, or check that it exists before using it                   obsidianmd/no-unsupported-api
+  236:13  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  245:13  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  268:13  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\views\inline-field.tsx
+  19:31  warning  Use 'createSpan()' instead of 'document.createElement("span")'              obsidianmd/prefer-create-el
+  33:13  error    Unsafe assignment to innerHTML                                              no-unsanitized/property
+  33:13  warning  Do not write to DOM directly using innerHTML/outerHTML property             @microsoft/sdl/no-inner-html
+  54:22  warning  Use 'createEl("template")' instead of 'document.createElement("template")'  obsidianmd/prefer-create-el
+  55:5   error    Unsafe assignment to innerHTML                                              no-unsanitized/property
+  55:5   warning  Do not write to DOM directly using innerHTML/outerHTML property             @microsoft/sdl/no-inner-html
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\views\inline-view.ts
+  32:29  warning  Use 'this.container.createDiv()' instead of 'this.container.createEl("div")'  obsidianmd/prefer-create-el
+  35:24  warning  Use 'createSpan()' instead of 'document.createElement("span")'                obsidianmd/prefer-create-el
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\views\js-view.ts
+  32:69  error    Unsafe member access .stack on an `any` value                                                                                                                       @typescript-eslint/no-unsafe-member-access
+  57:24  warning  Use 'createSpan()' instead of 'document.createElement("span")'                                                                                                      obsidianmd/prefer-create-el
+  66:24  warning  Use 'createSpan()' instead of 'document.createElement("span")'                                                                                                      obsidianmd/prefer-create-el
+  67:17  error    Unsafe assignment of an `any` value                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  75:13  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  75:39  error    Unsafe argument of type `any` assigned to a parameter of type `Literal`                                                                                             @typescript-eslint/no-unsafe-argument
+  77:29  warning  Use 'this.container.createDiv()' instead of 'this.container.createEl("div")'                                                                                        obsidianmd/prefer-create-el
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\ui\views\task-view.tsx
+   50:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+   54:13  error    Unsafe argument of type `any` assigned to a parameter of type `OpenViewState | undefined`                                                                           @typescript-eslint/no-unsafe-argument
+   54:13  error    This assertion is unnecessary since the receiver accepts the original type of the expression                                                                        @typescript-eslint/no-unnecessary-type-assertion
+   54:31  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+   95:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  134:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  138:13  error    Unsafe argument of type `any` assigned to a parameter of type `OpenViewState | undefined`                                                                           @typescript-eslint/no-unsafe-argument
+  138:13  error    This assertion is unnecessary since the receiver accepts the original type of the expression                                                                        @typescript-eslint/no-unnecessary-type-assertion
+  138:31  warning  Unexpected any. Specify a different type                                                                                                                            @typescript-eslint/no-explicit-any
+  170:60  error    Unsafe argument of type `any` assigned to a parameter of type `Grouping<unknown>`                                                                                   @typescript-eslint/no-unsafe-argument
+  349:36  error    Unnecessary escape character: \-                                                                                                                                    no-useless-escape
+  390:26  error    This assertion is unnecessary since it does not change the type of the expression                                                                                   @typescript-eslint/no-unnecessary-type-assertion
+  390:26  error    Forbidden extra non-null assertion                                                                                                                                  @typescript-eslint/no-extra-non-null-assertion
+
+C:\Users\justl\Documents\src\obsidian-dataview\src\util\normalize.ts
+   79:59  error  Unsafe member access .stack on an `any` value  @typescript-eslint/no-unsafe-member-access
+   88:59  error  Unsafe member access .stack on an `any` value  @typescript-eslint/no-unsafe-member-access
+  167:39  error  Unnecessary escape character: \|               no-useless-escape
+
+✖ 622 problems (425 errors, 197 warnings)
+  48 errors and 182 warnings potentially fixable with the `--fix` option.
+
