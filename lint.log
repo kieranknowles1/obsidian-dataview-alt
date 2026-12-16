@@ -279,11 +279,11 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\markdown.ts
   161:9   error    Unsafe return of a value of type `any`                                                                                                                    @typescript-eslint/no-unsafe-return
   271:13  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
   271:56  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
-  327:13  error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console  obsidianmd/rule-custom-message
+  323:13  error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console  obsidianmd/rule-custom-message
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\serialized\markdown.ts
   32:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  91:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  84:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\transferable.ts
    5:8   error    ES2015 module syntax is preferred over namespaces                                                               @typescript-eslint/no-namespace
@@ -497,7 +497,7 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\main.ts
   212:9   error    Avoid setting styles directly via `element.style.overflowX`. Use CSS classes for better theming and maintainability. Use the `setCssProps` function if the CSS properties need to change dynamically       obsidianmd/no-static-styles-assignment
   213:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
   244:38  warning  Use 'el.createDiv()' instead of 'el.createEl("div")'                                                                                                                                                       obsidianmd/prefer-create-el
-  279:7   warning  This PluginSettingTab does not implement getSettingDefinitions(); its settings will not appear in Obsidian's settings search for users on 1.13.0 or later. Consider adopting the declarative settings API  obsidianmd/settings-tab/prefer-setting-definitions
+  274:7   warning  This PluginSettingTab does not implement getSettingDefinitions(); its settings will not appear in Obsidian's settings search for users on 1.13.0 or later. Consider adopting the declarative settings API  obsidianmd/settings-tab/prefer-setting-definitions
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\query\engine.ts
    56:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
@@ -505,7 +505,7 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\query\engine.ts
    68:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   106:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   113:32  error  'limiting.value' may use Object's default stringification format ('[object Object]') when stringified                                                          @typescript-eslint/no-base-to-string
-  113:32  error  Invalid type "string | boolean | Function | Link | DataObject | DateTime | Duration | Literal[] | HTMLElement | Widget | null" of template literal expression  @typescript-eslint/restrict-template-expressions
+  113:32  error  Invalid type "string | boolean | Function | Link | DateTime | Duration | Literal[] | DataObject | HTMLElement | Widget | null" of template literal expression  @typescript-eslint/restrict-template-expressions
   119:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   142:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   170:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations

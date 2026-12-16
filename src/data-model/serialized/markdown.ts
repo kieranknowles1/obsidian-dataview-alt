@@ -80,13 +80,6 @@ export interface SListItemBase {
     /** Any tags present in this task. */
     tags: string[];
 
-    /** @deprecated use 'children' instead. */
-    subtasks: SListItem[];
-    /** @deprecated use 'task' instead. */
-    real: boolean;
-    /** @deprecated use 'section' instead. */
-    header: Link;
-
     /** Additional fields added by annotations. */
     [key: string]: any;
 }

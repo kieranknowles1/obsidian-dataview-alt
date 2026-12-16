@@ -269,10 +269,6 @@ export class ListItem {
             task: !!this.task,
             annotated: this.fields.size > 0,
             position: Values.deepCopy(this.position as any),
-
-            subtasks: children, // @deprecated, use 'item.children' instead.
-            real: !!this.task, // @deprecated, use 'item.task' instead.
-            header: this.section, // @deprecated, use 'item.section' instead.
         };
 
         if (this.parent || this.parent === 0) result.parent = this.parent;

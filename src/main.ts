@@ -268,11 +268,6 @@ export default class DataviewPlugin extends Plugin {
         this.updateRefreshSettings();
         await this.saveData(this.settings);
     }
-
-    /** @deprecated Call the given callback when the dataview API has initialized. */
-    public withApi(callback: (api: DataviewApi) => void) {
-        callback(this.api);
-    }
 }
 
 /** All of the dataview settings in a single, nice tab. */
