@@ -117,38 +117,9 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\api\data-array.ts
   519:31   warning  Unexpected any. Specify a different type                                                                                     @typescript-eslint/no-explicit-any
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\api\plugin-api.ts
-   50:13   error    There is no `cause` attached to the symptom error being thrown                                preserve-caught-error
-   86:59   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-   86:64   error    Unsafe member access [key] on an `any` value                                                  @typescript-eslint/no-unsafe-member-access
-   86:86   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  100:43   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  107:52   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  107:65   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  112:56   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  139:27   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  188:55   error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  192:55   error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  197:56   error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  207:17   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  207:35   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  217:28   warning  Use 'container.createDiv()' instead of 'container.createEl("div")'                            obsidianmd/prefer-create-el
-  230:17   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  230:37   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  240:28   warning  Use 'container.createDiv()' instead of 'container.createEl("div")'                            obsidianmd/prefer-create-el
-  260:100  error    Unsafe argument of type `any` assigned to a parameter of type `string`                        @typescript-eslint/no-unsafe-argument
-  260:102  error    Unsafe member access .path on an `any` value                                                  @typescript-eslint/no-unsafe-member-access
-  263:29   warning  Use 'container.createDiv()' instead of 'container.createEl("div")'                            obsidianmd/prefer-create-el
-  275:16   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  291:17   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  291:37   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  298:39   error    Unsafe argument of type `any[][]` assigned to a parameter of type `Literal[][]`               @typescript-eslint/no-unsafe-argument
-  298:49   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  302:33   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  302:51   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  306:29   error    Unsafe argument of type `any[]` assigned to a parameter of type `Literal[]`                   @typescript-eslint/no-unsafe-argument
-  306:39   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  315:33   error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
-  315:43   warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  65:55  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  69:55  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  74:56  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\api\result.ts
   18:24  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
@@ -473,17 +444,17 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\expression\parse.ts
 C:\Users\justl\Documents\src\obsidian-dataview\src\main.ts
    45:9   error    Unsafe assignment of an `any` value                                                                                                                                                                        @typescript-eslint/no-unsafe-assignment
    45:25  warning  Using `Object.assign` with an non-empty target object can lead to unexpected behaviour as it will overwrite the  target object                                                                             obsidianmd/object-assign
-   73:13  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
-  101:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
-  110:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
-  113:17  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
-  122:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
-  141:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                   obsidianmd/rule-custom-message
-  168:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                   obsidianmd/rule-custom-message
-  212:9   error    Avoid setting styles directly via `element.style.overflowX`. Use CSS classes for better theming and maintainability. Use the `setCssProps` function if the CSS properties need to change dynamically       obsidianmd/no-static-styles-assignment
-  213:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
-  244:38  warning  Use 'el.createDiv()' instead of 'el.createEl("div")'                                                                                                                                                       obsidianmd/prefer-create-el
-  274:7   warning  This PluginSettingTab does not implement getSettingDefinitions(); its settings will not appear in Obsidian's settings search for users on 1.13.0 or later. Consider adopting the declarative settings API  obsidianmd/settings-tab/prefer-setting-definitions
+   70:13  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
+   98:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
+  107:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
+  110:17  error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
+  119:13  warning  The command ID should not include the plugin ID. Obsidian will make sure that there are no conflicts with other plugins                                                                                    obsidianmd/commands/no-plugin-id-in-command-id
+  138:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                   obsidianmd/rule-custom-message
+  165:9   error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console                                                   obsidianmd/rule-custom-message
+  209:9   error    Avoid setting styles directly via `element.style.overflowX`. Use CSS classes for better theming and maintainability. Use the `setCssProps` function if the CSS properties need to change dynamically       obsidianmd/no-static-styles-assignment
+  210:9   error    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator                                         @typescript-eslint/no-floating-promises
+  241:38  warning  Use 'el.createDiv()' instead of 'el.createEl("div")'                                                                                                                                                       obsidianmd/prefer-create-el
+  271:7   warning  This PluginSettingTab does not implement getSettingDefinitions(); its settings will not appear in Obsidian's settings search for users on 1.13.0 or later. Consider adopting the declarative settings API  obsidianmd/settings-tab/prefer-setting-definitions
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\query\engine.ts
    56:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
@@ -491,7 +462,7 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\query\engine.ts
    68:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   106:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   113:32  error  'limiting.value' may use Object's default stringification format ('[object Object]') when stringified                                                          @typescript-eslint/no-base-to-string
-  113:32  error  Invalid type "string | boolean | Function | Link | DateTime | Duration | Literal[] | DataObject | HTMLElement | Widget | null" of template literal expression  @typescript-eslint/restrict-template-expressions
+  113:32  error  Invalid type "string | boolean | Function | DataObject | DateTime | Duration | Link | Literal[] | HTMLElement | Widget | null" of template literal expression  @typescript-eslint/restrict-template-expressions
   119:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   142:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   170:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
@@ -636,6 +607,6 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\util\normalize.ts
    87:59  error  Unsafe member access .stack on an `any` value  @typescript-eslint/no-unsafe-member-access
   164:39  error  Unnecessary escape character: \|               no-useless-escape
 
-✖ 532 problems (378 errors, 154 warnings)
-  45 errors and 140 warnings potentially fixable with the `--fix` option.
+✖ 503 problems (371 errors, 132 warnings)
+  44 errors and 118 warnings potentially fixable with the `--fix` option.
 
