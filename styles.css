@@ -9,6 +9,7 @@
 /* List View Default Styling; rendered internally as a table. */
 .table-view-table {
     width: 100%;
+    --table-white-space: 0;
 }
 
 .table-view-table > thead > tr, .table-view-table > tbody > tr {

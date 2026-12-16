@@ -65,12 +65,19 @@ export function parsePage(path: string, contents: string, stat: FileStats, metad
     }
 
     // Merge frontmatter fields with parsed fields.
-    let markdownData = parseMarkdown(path, contents.split("\n"), metadata, linksByLine);
+    let split = contents.split("\n")
+    let markdownData = parseMarkdown(path, split, metadata, linksByLine);
     mergeFieldGroups(fields, markdownData.fields);
 
     // Strip "position" from frontmatter since it is Obsidian determined.
     const frontmatter = metadata.frontmatter || ({} as Record<string, any>);
     if (frontmatter && "position" in frontmatter) delete frontmatter["position"];
+
+    // TODO: Hacky way of stripping frontmatter
+    if (split[0] == "---") {
+        const end = split.indexOf("---", 1)
+        split = split.slice(end + 1)
+    }
 
     return new PageMetadata(path, {
         tags,
@@ -83,6 +90,7 @@ export function parsePage(path: string, contents: string, stat: FileStats, metad
         mtime: DateTime.fromMillis(stat.mtime),
         size: stat.size,
         day: findDate(path, fields),
+        contents: split.join('\n'),
     });
 }
 

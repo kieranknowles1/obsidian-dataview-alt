@@ -189,28 +189,28 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\inline-field.ts
   161:23  error  Unnecessary escape character: \*  no-useless-escape
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\markdown-file.ts
-   72:50  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
-   72:71  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  105:15  error    Unsafe assignment of an `any` value                                                           @typescript-eslint/no-unsafe-assignment
-  116:50  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  146:30  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  146:30  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
-  274:32  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  274:32  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  274:32  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
-  297:20  error    Redundant double negation                                                                     no-extra-boolean-cast
-  327:41  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  333:31  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  333:46  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  342:50  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
-  391:38  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  391:38  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
-  412:47  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  412:47  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
-  413:30  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  413:30  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
-  413:55  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
-  413:55  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+   73:50  error    This assertion is unnecessary since the receiver accepts the original type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+   73:71  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  113:15  error    Unsafe assignment of an `any` value                                                           @typescript-eslint/no-unsafe-assignment
+  124:50  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  154:30  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  154:30  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  282:32  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  282:32  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  282:32  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  305:20  error    Redundant double negation                                                                     no-extra-boolean-cast
+  335:41  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  341:31  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  341:46  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  350:50  warning  Unexpected any. Specify a different type                                                      @typescript-eslint/no-explicit-any
+  399:38  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  399:38  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  420:47  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  420:47  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  421:30  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  421:30  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
+  421:55  error    This assertion is unnecessary since it does not change the type of the expression             @typescript-eslint/no-unnecessary-type-assertion
+  421:55  error    Forbidden extra non-null assertion                                                            @typescript-eslint/no-extra-non-null-assertion
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\data-import\persister.ts
   41:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -271,15 +271,15 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\data-index\source.ts
   62:8  error  ES2015 module syntax is preferred over namespaces  @typescript-eslint/no-namespace
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\markdown.ts
-   85:33  error    This assertion is unnecessary since it does not change the type of the expression                                                                         @typescript-eslint/no-unnecessary-type-assertion
-   85:33  error    Forbidden extra non-null assertion                                                                                                                        @typescript-eslint/no-extra-non-null-assertion
-  126:21  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
-  151:30  error    Unsafe member access .file on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
-  156:20  error    Unsafe member access [key] on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
-  159:9   error    Unsafe return of a value of type `any`                                                                                                                    @typescript-eslint/no-unsafe-return
-  269:13  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
-  269:56  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
-  325:13  error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console  obsidianmd/rule-custom-message
+   86:33  error    This assertion is unnecessary since it does not change the type of the expression                                                                         @typescript-eslint/no-unnecessary-type-assertion
+   86:33  error    Forbidden extra non-null assertion                                                                                                                        @typescript-eslint/no-extra-non-null-assertion
+  127:21  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
+  153:30  error    Unsafe member access .file on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
+  158:20  error    Unsafe member access [key] on an `any` value                                                                                                              @typescript-eslint/no-unsafe-member-access
+  161:9   error    Unsafe return of a value of type `any`                                                                                                                    @typescript-eslint/no-unsafe-return
+  271:13  error    Unsafe assignment of an `any` value                                                                                                                       @typescript-eslint/no-unsafe-assignment
+  271:56  warning  Unexpected any. Specify a different type                                                                                                                  @typescript-eslint/no-explicit-any
+  327:13  error    [no-console] Avoid unnecessary logging to console. See https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines#Avoid+unnecessary+logging+to+console  obsidianmd/rule-custom-message
 
 C:\Users\justl\Documents\src\obsidian-dataview\src\data-model\serialized\markdown.ts
   32:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -505,7 +505,7 @@ C:\Users\justl\Documents\src\obsidian-dataview\src\query\engine.ts
    68:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   106:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   113:32  error  'limiting.value' may use Object's default stringification format ('[object Object]') when stringified                                                          @typescript-eslint/no-base-to-string
-  113:32  error  Invalid type "string | boolean | Function | Link | DateTime | Duration | Literal[] | DataObject | HTMLElement | Widget | null" of template literal expression  @typescript-eslint/restrict-template-expressions
+  113:32  error  Invalid type "string | boolean | Function | Link | DataObject | DateTime | Duration | Literal[] | HTMLElement | Widget | null" of template literal expression  @typescript-eslint/restrict-template-expressions
   119:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   142:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations
   170:17  error  Unexpected lexical declaration in case block                                                                                                                   no-case-declarations

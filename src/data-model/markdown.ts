@@ -32,6 +32,7 @@ export class PageMetadata {
     public lists: ListItem[];
     /** The raw frontmatter for this document. */
     public frontmatter: Record<string, Literal>;
+    public contents: string;
 
     public constructor(path: string, init?: Partial<PageMetadata>) {
         this.path = path;
@@ -144,6 +145,7 @@ export class PageMetadata {
                 starred: index.starred.starred(this.path),
                 frontmatter: Values.deepCopy(this.frontmatter),
                 ext: this.extension(),
+                contents: this.contents
             },
         };
 
