@@ -3,7 +3,6 @@
 import { EXPRESSION } from "expression/parse";
 import { Literal } from "data-model/value";
 import * as P from "parsimmon";
-import emojiRegex from "emoji-regex";
 
 /** A parsed inline field. */
 export interface InlineField {
@@ -135,8 +134,6 @@ export function extractInlineFields(line: string, includeTaskFields: boolean = f
         }
     }
 
-    if (includeTaskFields) fields = fields.concat(extractSpecialTaskFields(line));
-
     fields.sort((a, b) => a.start - b.start);
 
     let filteredFields: InlineField[] = [];
@@ -149,10 +146,7 @@ export function extractInlineFields(line: string, includeTaskFields: boolean = f
 }
 
 /** Validates that a raw field name has a valid form. */
-const FULL_LINE_KEY_PART: P.Parser<string> = P.alt(
-    P.regexp(new RegExp(emojiRegex(), "u")),
-    P.regexp(/[0-9\p{Letter}\w\s_/-]+/u)
-)
+const FULL_LINE_KEY_PART: P.Parser<string> = P.regexp(/[0-9\p{Letter}\w\s_/-]+/u)
     .many()
     .map(parts => parts.join(""));
 
@@ -179,41 +173,6 @@ export function extractFullLineField(text: string): InlineField | undefined {
     };
 }
 
-export const CREATED_DATE_REGEX = /\u{2795}\s*(\d{4}-\d{2}-\d{2})/u;
-export const DUE_DATE_REGEX = /(?:\u{1F4C5}|\u{1F4C6}|\u{1F5D3}\u{FE0F}?)\s*(\d{4}-\d{2}-\d{2})/u;
-export const DONE_DATE_REGEX = /\u{2705}\s*(\d{4}-\d{2}-\d{2})/u;
-export const SCHEDULED_DATE_REGEX = /[\u{23F3}\u{231B}]\s*(\d{4}-\d{2}-\d{2})/u;
-export const START_DATE_REGEX = /\u{1F6EB}\s*(\d{4}-\d{2}-\d{2})/u;
-
-export const EMOJI_REGEXES = [
-    { regex: CREATED_DATE_REGEX, key: "created" },
-    { regex: START_DATE_REGEX, key: "start" },
-    { regex: SCHEDULED_DATE_REGEX, key: "scheduled" },
-    { regex: DUE_DATE_REGEX, key: "due" },
-    { regex: DONE_DATE_REGEX, key: "completion" },
-];
-
-/** Parse special completed/due/done task fields which are marked via emoji. */
-function extractSpecialTaskFields(line: string): InlineField[] {
-    let results: InlineField[] = [];
-
-    for (let { regex, key } of EMOJI_REGEXES) {
-        const match = regex.exec(line);
-        if (!match) continue;
-
-        results.push({
-            key,
-            value: match[1],
-            start: match.index,
-            startValue: match.index + 1,
-            end: match.index + match[0].length,
-            wrapping: "emoji-shorthand",
-        });
-    }
-
-    return results;
-}
-
 /** Sets or replaces the value of an inline field; if the value is 'undefined', deletes the key. */
 export function setInlineField(source: string, key: string, value?: string): string {
     let existing = extractInlineFields(source);
@@ -235,23 +194,4 @@ export function setInlineField(source: string, key: string, value?: string): str
     }
 
     return source;
-}
-
-export function setEmojiShorthandCompletionField(source: string, value?: string): string {
-    const existing = extractInlineFields(source, true);
-    const existingKeys = existing.filter(f => f.key === "completion" && f.wrapping === "emoji-shorthand");
-
-    // Don't do anything if there are duplicate keys OR the key already doesn't exist.
-    if (existingKeys.length > 2 || (existingKeys.length == 0 && !value)) return source;
-
-    /* No wrapper, add own spacing at start */
-    const annotation = value ? ` ✅ ${value}` : "";
-    let existingKey = existingKeys[0];
-    if (existingKey) {
-        const prefix = source.substring(0, existingKey.start);
-        const suffix = source.substring(existingKey.end);
-        return `${prefix.trimEnd()}${annotation}${suffix}`;
-    } else {
-        return `${source.trimEnd()}${annotation}`;
-    }
 }

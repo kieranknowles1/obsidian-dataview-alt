@@ -5,10 +5,6 @@ import { BinaryOp, Field, Fields, LambdaField, ListField, LiteralField, ObjectFi
 import { FolderSource, NegatedSource, Source, SourceOp, Sources, TagSource, CsvSource } from "data-index/source";
 import { normalizeDuration } from "util/normalize";
 import { Result } from "api/result";
-import emojiRegex from "emoji-regex";
-
-/** Emoji regex without any additional flags. */
-const EMOJI_REGEX = new RegExp(emojiRegex(), "");
 
 /** Provides a lookup table for unit durations of the given type. */
 export const DURATION_TYPES = {
@@ -264,8 +260,8 @@ export const EXPRESSION = P.createLanguage<ExpressionLanguage>({
     // A variable identifier, which is alphanumeric and must start with a letter or... emoji.
     identifier: _ =>
         P.seqMap(
-            P.alt(P.regexp(/\p{Letter}/u), P.regexp(EMOJI_REGEX).desc("text")),
-            P.alt(P.regexp(/[0-9\p{Letter}_-]/u), P.regexp(EMOJI_REGEX).desc("text")).many(),
+            P.regexp(/\p{Letter}/u),
+            P.regexp(/[0-9\p{Letter}_-]/u).many(),
             (first, rest) => first + rest.join("")
         ).desc("variable identifier"),
 

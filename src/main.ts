@@ -482,8 +482,7 @@ class GeneralSettingsTab extends PluginSettingTab {
         new Setting(this.containerEl).setName("Tasks").setHeading();
 
         let taskCompletionSubsettingsEnabled = this.plugin.settings.taskCompletionTracking;
-        let taskCompletionInlineSubsettingsEnabled =
-            taskCompletionSubsettingsEnabled && !this.plugin.settings.taskCompletionUseEmojiShorthand;
+        let taskCompletionInlineSubsettingsEnabled = taskCompletionSubsettingsEnabled;
 
         new Setting(this.containerEl)
             .setName("Automatic task completion tracking")
@@ -505,35 +504,6 @@ class GeneralSettingsTab extends PluginSettingTab {
                     this.display();
                 })
             );
-
-        let taskEmojiShorthand = new Setting(this.containerEl)
-            .setName("Use emoji shorthand for completion")
-            .setDisabled(!taskCompletionSubsettingsEnabled);
-        if (taskCompletionSubsettingsEnabled)
-            taskEmojiShorthand
-                .setDesc(
-                    createFragment(el => {
-                        el.appendText(
-                            'If enabled, will use emoji shorthand instead of inline field formatting to fill out implicit task field "completion".'
-                        );
-                        el.createEl("br");
-                        el.appendText("Example: - [x] my task ✅ 2022-01-01");
-                        el.createEl("br");
-                        el.appendText(
-                            "Disable this to customize the completion date format or field name, or to use Dataview inline field formatting."
-                        );
-                        el.createEl("br");
-                        el.appendText('Only available when "automatic task completion tracking" is enabled.');
-                    })
-                )
-                .addToggle(toggle =>
-                    toggle.setValue(this.plugin.settings.taskCompletionUseEmojiShorthand).onChange(async value => {
-                        await this.plugin.updateSettings({ taskCompletionUseEmojiShorthand: value });
-                        taskCompletionInlineSubsettingsEnabled = taskCompletionSubsettingsEnabled && !value;
-                        this.display();
-                    })
-                );
-        else taskEmojiShorthand.setDesc('Only available when "automatic task completion tracking" is enabled.');
 
         let taskFieldName = new Setting(this.containerEl)
             .setName("Completion field name")

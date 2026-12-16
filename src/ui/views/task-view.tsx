@@ -1,4 +1,4 @@
-import { setEmojiShorthandCompletionField, setInlineField } from "data-import/inline-field";
+import { setInlineField } from "data-import/inline-field";
 import { LIST_ITEM_REGEX } from "data-import/markdown-file";
 import { SListEntry, SListItem, STask } from "data-model/serialized/markdown";
 import { GroupElement, Grouping, Groupings } from "data-model/value";
@@ -82,7 +82,6 @@ function TaskItem({ item }: { item: STask }) {
                 if (context.settings.taskCompletionTracking) {
                     updatedText = setTaskCompletion(
                         _item.text,
-                        context.settings.taskCompletionUseEmojiShorthand,
                         context.settings.taskCompletionText,
                         context.settings.taskCompletionDateFormat,
                         completed
@@ -341,14 +340,13 @@ function trimEndingLines(text: string): string {
 /** Set the task completion key on check. */
 export function setTaskCompletion(
     originalText: string,
-    useEmojiShorthand: boolean,
     completionKey: string,
     completionDateFormat: string,
     complete: boolean
 ): string {
     const blockIdRegex = /\^[a-z0-9\-]+/i;
 
-    if (!complete && !useEmojiShorthand)
+    if (!complete)
         return trimEndingLines(setInlineField(originalText.trimEnd(), completionKey)).trimEnd();
 
     let parts = originalText.split(/\r?\n/u);
@@ -356,14 +354,7 @@ export function setTaskCompletion(
     console.debug("matchreg", matches);
 
     let processedPart = parts[parts.length - 1].split(blockIdRegex).join(""); // last part without block id
-    if (useEmojiShorthand) {
-        processedPart = setEmojiShorthandCompletionField(
-            processedPart,
-            complete ? DateTime.now().toFormat("yyyy-MM-dd") : ""
-        );
-    } else {
-        processedPart = setInlineField(processedPart, completionKey, DateTime.now().toFormat(completionDateFormat));
-    }
+    processedPart = setInlineField(processedPart, completionKey, DateTime.now().toFormat(completionDateFormat));
     processedPart = `${processedPart.trimEnd()}${matches?.length ? " " + matches[0].trim() : ""}`.trimEnd(); // add back block id
     parts[parts.length - 1] = processedPart;
 
