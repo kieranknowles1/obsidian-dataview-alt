@@ -55,7 +55,7 @@ export default class DataviewPlugin extends Plugin {
         this.updateRefreshSettings();
 
         // From this point onwards the dataview API is fully functional (even if the index needs to do some background indexing).
-        this.api = new DataviewApi(this.app, this.index, this.settings, this.manifest.version);
+        this.api = new DataviewApi(this.app, this.index, this.settings);
 
         // Register API to global window object.
         (window["DataviewAPI"] = this.api) && this.register(() => delete window["DataviewAPI"]);

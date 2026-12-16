@@ -4,29 +4,19 @@ import { App, Component, MarkdownPostProcessorContext } from "obsidian";
 import { FullIndex } from "data-index/index";
 import { matchingSourcePaths } from "data-index/resolver";
 import { Sources } from "data-index/source";
-import { DataObject, Grouping, Groupings, Link, Literal, Values, Widgets } from "data-model/value";
+import { Grouping, Groupings, Link, Literal, Values, Widgets } from "data-model/value";
 import { EXPRESSION } from "expression/parse";
 import { renderCodeBlock, renderErrorPre, renderValue } from "ui/render";
 import { DataArray } from "./data-array";
-import { BoundFunctionImpl, DEFAULT_FUNCTIONS, Functions } from "expression/functions";
-import { Context } from "expression/context";
 import {
-    defaultLinkHandler,
-    executeInline,
-    executeList,
-    executeTable,
-    executeTask,
     IdentifierMeaning,
 } from "query/engine";
-import { DateTime, Duration } from "luxon";
-import { compare, CompareOperator, satisfies } from "compare-versions";
 import { DataviewSettings, ExportSettings } from "settings";
 import { parseFrontmatter } from "data-import/markdown-file";
 import { SListItem, SMarkdownPage } from "data-model/serialized/markdown";
 import { createFixedTaskView, createTaskView, nestGroups } from "ui/views/task-view";
 import { createFixedListView, createListView } from "ui/views/list-view";
 import { createFixedTableView, createTableView } from "ui/views/table-view";
-import { Result } from "api/result";
 import { parseQuery } from "query/parse";
 import { tryOrPropagate } from "util/normalize";
 import { Query } from "query/query";
@@ -34,10 +24,6 @@ import { markdownList, markdownTable, markdownTaskList } from "ui/export/markdow
 
 /** Global API for accessing the Dataview API, executing dataview queries, and  */
 export class DataviewApi {
-    /** Evaluation context which expressions can be evaluated in. */
-    public evaluationContext: Context;
-    /** Dataview functions which can be called from DataviewJS. */
-    public func: Record<string, BoundFunctionImpl>;
     /** Value utility functions for comparisons and type-checking. */
     public value = Values;
     /** Widget utility functions for creating built-in widgets. */
@@ -47,27 +33,8 @@ export class DataviewApi {
         public app: App,
         public index: FullIndex,
         public settings: DataviewSettings,
-        private verNum: string
     ) {
-        this.evaluationContext = new Context(defaultLinkHandler(index, ""), settings);
-        this.func = Functions.bindAll(DEFAULT_FUNCTIONS, this.evaluationContext);
     }
-
-    /** Utilities to check the current Dataview version and compare it to SemVer version ranges. */
-    public version: {
-        current: string;
-        compare: (op: CompareOperator, ver: string) => boolean;
-        satisfies: (range: string) => boolean;
-    } = (() => {
-        const self = this;
-        return {
-            get current() {
-                return self.verNum;
-            },
-            compare: (op: CompareOperator, ver: string) => compare(this.verNum, ver, op),
-            satisfies: (range: string) => satisfies(this.verNum, range),
-        };
-    })();
 
     /////////////////////////////
     // Index + Data Collection //
@@ -161,16 +128,6 @@ export class DataviewApi {
         return Link.block(path, blockId, embed, display);
     }
 
-    /** Attempt to extract a date from a string, link or date. */
-    public date(pathlike: string | Link | DateTime): DateTime | null {
-        return this.func.date(pathlike) as DateTime | null;
-    }
-
-    /** Attempt to extract a duration from a string or duration. */
-    public duration(str: string | Duration): Duration | null {
-        return this.func.dur(str) as Duration | null;
-    }
-
     /** Parse a raw textual value into a complex Dataview type, if possible. */
     public parse(value: string): Literal {
         let raw = EXPRESSION.inlineField.parse(value);
@@ -188,147 +145,9 @@ export class DataviewApi {
         return Values.deepCopy(value);
     }
 
-    /**
-     * Compare two arbitrary JavaScript values using Dataview's default comparison rules. Returns a negative value if
-     * a < b, 0 if a = b, and a positive value if a > b.
-     */
-    public compare(a: any, b: any): number {
-        return Values.compareValue(a, b, this.evaluationContext.linkHandler.normalize);
-    }
-
-    /** Return true if the two given JavaScript values are equal using Dataview's default comparison rules. */
-    public equal(a: any, b: any): boolean {
-        return this.compare(a, b) == 0;
-    }
-
     ///////////////////////////////
     // Dataview Query Evaluation //
     ///////////////////////////////
-
-    /**
-     * Execute an arbitrary Dataview query, returning a query result which:
-     *
-     * 1. Indicates the type of query,
-     * 2. Includes the raw AST of the parsed query.
-     * 3. Includes the output in the form relevant to that query type.
-     *
-     * List queries will return a list of objects ({ id, value }); table queries return a header array
-     * and a 2D array of values; and task arrays return a Grouping<Task> type which allows for recursive
-     * task nesting.
-     */
-    public async query(
-        source: string | Query,
-        originFile?: string,
-        settings?: QueryApiSettings
-    ): Promise<Result<QueryResult, string>> {
-        const query = typeof source === "string" ? parseQuery(source) : Result.success<Query, string>(source);
-        if (!query.successful) return query.cast();
-
-        const header = query.value.header;
-        switch (header.type) {
-            case "task":
-                const tasks = await executeTask(query.value, originFile ?? "", this.index, this.settings);
-                if (!tasks.successful) return tasks.cast();
-
-                return Result.success({ type: "task", values: tasks.value.tasks });
-            case "list":
-                if (settings?.forceId !== undefined) header.showId = settings.forceId;
-
-                const lres = await executeList(query.value, this.index, originFile ?? "", this.settings);
-                if (!lres.successful) return lres.cast();
-
-                // TODO: WITHOUT ID probably shouldn't exist, or should be moved to the engine itself.
-                // For now, until I fix it up in an upcoming refactor, we re-implement the behavior here.
-
-                return Result.success({
-                    type: "list",
-                    values: lres.value.data,
-                    primaryMeaning: lres.value.primaryMeaning,
-                });
-            case "table":
-                if (settings?.forceId !== undefined) header.showId = settings.forceId;
-
-                const tres = await executeTable(query.value, this.index, originFile ?? "", this.settings);
-                if (!tres.successful) return tres.cast();
-
-                return Result.success({
-                    type: "table",
-                    values: tres.value.data,
-                    headers: tres.value.names,
-                    idMeaning: tres.value.idMeaning,
-                });
-        }
-    }
-
-    /** Error-throwing version of {@link query}. */
-    public async tryQuery(source: string, originFile?: string, settings?: QueryApiSettings): Promise<QueryResult> {
-        return (await this.query(source, originFile, settings)).orElseThrow();
-    }
-
-    /** Execute an arbitrary dataview query, returning the results in well-formatted markdown. */
-    public async queryMarkdown(
-        source: string | Query,
-        originFile?: string,
-        settings?: Partial<QueryApiSettings & ExportSettings>
-    ): Promise<Result<string, string>> {
-        const result = await this.query(source, originFile, settings);
-        if (!result.successful) return result.cast();
-
-        switch (result.value.type) {
-            case "list":
-                return Result.success(this.markdownList(result.value.values, settings));
-            case "table":
-                return Result.success(this.markdownTable(result.value.headers, result.value.values, settings));
-            case "task":
-                return Result.success(this.markdownTaskList(result.value.values, settings));
-        }
-    }
-
-    /** Error-throwing version of {@link queryMarkdown}. */
-    public async tryQueryMarkdown(
-        source: string | Query,
-        originFile?: string,
-        settings?: Partial<QueryApiSettings & ExportSettings>
-    ): Promise<string> {
-        return (await this.queryMarkdown(source, originFile, settings)).orElseThrow();
-    }
-
-    /**
-     * Evaluate a dataview expression (like '2 + 2' or 'link("hello")'), returning the evaluated result.
-     * This takes an optional second argument which provides definitions for variables, such as:
-     *
-     * ```
-     * dv.evaluate("x + 6", { x: 2 }) = 8
-     * dv.evaluate('link(target)', { target: "Okay" }) = [[Okay]]
-     * ```
-     *
-     * This method returns a Result type instead of throwing an error; you can check the result of the
-     * execution via `result.successful` and obtain `result.value` or `result.error` accordingly. If
-     * you'd rather this method throw on an error, use `dv.tryEvaluate`.
-     */
-    public evaluate(expression: string, context?: DataObject, originFile?: string): Result<Literal, string> {
-        let field = EXPRESSION.field.parse(expression);
-        if (!field.status) return Result.failure(`Failed to parse expression "${expression}"`);
-
-        let evaluationContext = originFile
-            ? new Context(defaultLinkHandler(this.index, originFile), this.settings)
-            : this.evaluationContext;
-
-        return evaluationContext.evaluate(field.value, context);
-    }
-
-    /** Error-throwing version of `dv.evaluate`. */
-    public tryEvaluate(expression: string, context?: DataObject, originFile?: string): Literal {
-        return this.evaluate(expression, context, originFile).orElseThrow();
-    }
-
-    /** Evaluate an expression in the context of the given file. */
-    public evaluateInline(expression: string, origin: string): Result<Literal, string> {
-        let field = EXPRESSION.field.parse(expression);
-        if (!field.status) return Result.failure(`Failed to parse expression "${expression}"`);
-
-        return executeInline(field.value, origin, this.index, this.settings);
-    }
 
     ///////////////
     // Rendering //
