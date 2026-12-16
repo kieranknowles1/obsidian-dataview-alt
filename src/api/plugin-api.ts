@@ -19,7 +19,6 @@ import {
     IdentifierMeaning,
 } from "query/engine";
 import { DateTime, Duration } from "luxon";
-import * as Luxon from "luxon";
 import { compare, CompareOperator, satisfies } from "compare-versions";
 import { DataviewSettings, ExportSettings } from "settings";
 import { parseFrontmatter } from "data-import/markdown-file";
@@ -43,8 +42,6 @@ export class DataviewApi {
     public value = Values;
     /** Widget utility functions for creating built-in widgets. */
     public widget = Widgets;
-    /** Re-exporting of luxon for people who can't easily require it. Sorry! */
-    public luxon = Luxon;
 
     public constructor(
         public app: App,
