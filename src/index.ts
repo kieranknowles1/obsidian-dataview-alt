@@ -2,7 +2,6 @@
 export type { DataviewApi } from "api/plugin-api";
 
 // Core Dataview types.
-export type { DateTime, Duration } from "luxon";
 export type {
     Link,
     DataObject,

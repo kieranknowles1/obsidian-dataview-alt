@@ -1,6 +1,6 @@
 /** The general, externally accessible plugin API (available at `app.plugins.plugins.dataview.api` or as global `DataviewAPI`). */
 
-import { App, Component, MarkdownPostProcessorContext, TFile } from "obsidian";
+import { App, Component, MarkdownPostProcessorContext } from "obsidian";
 import { FullIndex } from "data-index/index";
 import { matchingSourcePaths } from "data-index/resolver";
 import { Sources } from "data-index/source";
@@ -33,49 +33,10 @@ import { tryOrPropagate } from "util/normalize";
 import { Query } from "query/query";
 import { markdownList, markdownTable, markdownTaskList } from "ui/export/markdown";
 
-/** Asynchronous API calls related to file / system IO. */
-export class DataviewIOApi {
-    public constructor(public api: DataviewApi) {}
-
-    /** Load the contents of a CSV asynchronously, returning a data array of rows (or undefined if it does not exist). */
-    public async csv(path: Link | string, originFile?: string): Promise<DataArray<DataObject> | undefined> {
-        if (!Values.isLink(path) && !Values.isString(path)) {
-            throw Error(`dv.io.csv only handles string or link paths; was provided type '${typeof path}'.`);
-        }
-
-        let data = await this.api.index.csv.get(this.normalize(path, originFile));
-        if (data.successful) return DataArray.from(data.value, this.api.settings);
-        else throw Error(`Could not find CSV for path '${path}' (relative to origin '${originFile ?? "/"}')`);
-    }
-
-    /** Asynchronously load the contents of any link or path in an Obsidian vault. */
-    public async load(path: Link | string, originFile?: string): Promise<string | undefined> {
-        if (!Values.isLink(path) && !Values.isString(path)) {
-            throw Error(`dv.io.load only handles string or link paths; was provided type '${typeof path}'.`);
-        }
-
-        let existingFile = this.api.index.vault.getAbstractFileByPath(this.normalize(path, originFile));
-        if (!existingFile || !(existingFile instanceof TFile)) return undefined;
-
-        return this.api.index.vault.cachedRead(existingFile);
-    }
-
-    /** Normalize a link or path relative to an optional origin file. Returns a textual fully-qualified-path. */
-    public normalize(path: Link | string, originFile?: string): string {
-        let realPath;
-        if (Values.isLink(path)) realPath = path.path;
-        else realPath = path;
-
-        return this.api.index.prefix.resolveRelative(realPath, originFile);
-    }
-}
-
 /** Global API for accessing the Dataview API, executing dataview queries, and  */
 export class DataviewApi {
     /** Evaluation context which expressions can be evaluated in. */
     public evaluationContext: Context;
-    /** IO API which supports asynchronous loading of data directly. */
-    public io: DataviewIOApi;
     /** Dataview functions which can be called from DataviewJS. */
     public func: Record<string, BoundFunctionImpl>;
     /** Value utility functions for comparisons and type-checking. */
@@ -93,7 +54,6 @@ export class DataviewApi {
     ) {
         this.evaluationContext = new Context(defaultLinkHandler(index, ""), settings);
         this.func = Functions.bindAll(DEFAULT_FUNCTIONS, this.evaluationContext);
-        this.io = new DataviewIOApi(this);
     }
 
     /** Utilities to check the current Dataview version and compare it to SemVer version ranges. */
