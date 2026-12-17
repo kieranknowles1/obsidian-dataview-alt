@@ -10,7 +10,8 @@
 node_modules
 
 # build
-build/
+main.js
+meta.json
 
 # Ignore .obsidian
 # No one will commit these files, they just spam 'git status'

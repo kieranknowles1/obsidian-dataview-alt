@@ -1,7 +1,7 @@
 /** Controls and creates Dataview file importers, allowing for asynchronous loading and parsing of files. */
 
 import { Transferable } from "data-model/transferable";
-import DataviewImportWorker from "web-worker:./import-entry.ts";
+import DataviewImportWorker from "./import-entry.worker"
 import { Component, MetadataCache, TFile, Vault } from "obsidian";
 
 /** Callback when a file is resolved. */
