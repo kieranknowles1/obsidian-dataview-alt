@@ -136,8 +136,8 @@ export namespace Values {
     }
 
     /** Wrap a literal value so you can switch on it easily. */
-    export function wrapValue(val: Literal): WrappedLiteral | undefined {
-        if (isNull(val)) return { type: "null", value: val };
+    export function wrapValue(val: unknown): WrappedLiteral | undefined {
+        if (isNull(val)) return { type: "null", value: val as null };
         else if (isNumber(val)) return { type: "number", value: val };
         else if (isString(val)) return { type: "string", value: val };
         else if (isBoolean(val)) return { type: "boolean", value: val };
@@ -265,7 +265,7 @@ export namespace Values {
     }
 
     /** Find the corresponding Dataview type for an arbitrary value. */
-    export function typeOf(val: any): LiteralType | undefined {
+    export function typeOf(val: unknown): LiteralType | undefined {
         return wrapValue(val)?.type;
     }
 
@@ -315,43 +315,43 @@ export namespace Values {
         }
     }
 
-    export function isString(val: any): val is string {
+    export function isString(val: unknown): val is string {
         return typeof val == "string";
     }
 
-    export function isNumber(val: any): val is number {
+    export function isNumber(val: unknown): val is number {
         return typeof val == "number";
     }
 
-    export function isDate(val: any): val is DateTime {
+    export function isDate(val: unknown): val is DateTime {
         return val instanceof DateTime;
     }
 
-    export function isDuration(val: any): val is Duration {
+    export function isDuration(val: unknown): val is Duration {
         return val instanceof Duration;
     }
 
-    export function isNull(val: any): val is null | undefined {
+    export function isNull(val: unknown): val is null | undefined {
         return val === null || val === undefined;
     }
 
-    export function isArray(val: any): val is any[] {
+    export function isArray(val: unknown): val is any[] {
         return Array.isArray(val);
     }
 
-    export function isBoolean(val: any): val is boolean {
+    export function isBoolean(val: unknown): val is boolean {
         return typeof val === "boolean";
     }
 
-    export function isLink(val: any): val is Link {
+    export function isLink(val: unknown): val is Link {
         return val instanceof Link;
     }
 
-    export function isWidget(val: any): val is Widget {
+    export function isWidget(val: unknown): val is Widget {
         return val instanceof Widget;
     }
 
-    export function isHtml(val: any): val is HTMLElement {
+    export function isHtml(val: unknown): val is HTMLElement {
         if (typeof HTMLElement !== "undefined") {
             return val instanceof HTMLElement;
         } else {
@@ -360,7 +360,7 @@ export namespace Values {
     }
 
     /** Checks if the given value is an object (and not any other dataview-recognized object-like type). */
-    export function isObject(val: any): val is Record<string, any> {
+    export function isObject(val: unknown): val is Record<string, any> {
         return (
             typeof val == "object" &&
             !isHtml(val) &&
@@ -374,7 +374,7 @@ export namespace Values {
         );
     }
 
-    export function isFunction(val: any): val is Function {
+    export function isFunction(val: unknown): val is Function {
         return typeof val == "function";
     }
 }

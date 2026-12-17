@@ -14,7 +14,6 @@ import { createListView } from "ui/views/list-view";
 import { createTableView } from "ui/views/table-view";
 import { parseQuery } from "query/parse";
 import { tryOrPropagate } from "util/normalize";
-import { Query } from "query/query";
 
 /** Global API for accessing the Dataview API, executing dataview queries, and  */
 export class DataviewApi {
@@ -62,16 +61,16 @@ export class DataviewApi {
         let childComponent;
         switch (query.header.type) {
             case "task":
-                childComponent = createTaskView(init, query as Query, filePath);
+                childComponent = createTaskView(init, query, filePath);
                 component.addChild(childComponent);
                 break;
             case "list":
-                childComponent = createListView(init, query as Query, filePath);
+                childComponent = createListView(init, query, filePath);
                 component.addChild(childComponent);
 
                 break;
             case "table":
-                childComponent = createTableView(init, query as Query, filePath);
+                childComponent = createTableView(init, query, filePath);
 
                 component.addChild(childComponent);
                 break;

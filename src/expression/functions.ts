@@ -7,7 +7,7 @@ import { LiteralReprAll, LiteralTypeOrAll } from "./binaryop";
 import { Context } from "./context";
 import { Fields } from "./field";
 import { EXPRESSION } from "./parse";
-import { escapeRegex, normalizeMarkdown } from "util/normalize";
+import { escapeRegex, normalizeMarkdown, stripTime } from "util/normalize";
 import { DataArray } from "api/data-array";
 import { cyrb53 } from "util/hash";
 
@@ -444,7 +444,7 @@ export namespace DefaultFunctions {
         .build();
 
     export const striptime = new FunctionBuilder("striptime")
-        .add1("date", d => DateTime.fromObject({ year: d.year, month: d.month, day: d.day }))
+        .add1("date", stripTime)
         .add1("null", _n => null)
         .vectorize(1, [0])
         .build();

@@ -159,7 +159,7 @@ export const QUERY_LANGUAGE = P.createLanguage<QueryLanguageTypes>({
     fromClause: q => P.seqMap(P.regexp(/FROM/i), P.whitespace, EXPRESSION.source, (_1, _2, source) => source),
     whereClause: q =>
         P.seqMap(P.regexp(/WHERE/i), P.whitespace, EXPRESSION.field, (where, _, field) => {
-            return { type: "where", clause: field } as WhereStep;
+            return { type: "where", clause: field } satisfies WhereStep;
         }).desc("WHERE <expression>"),
     sortByClause: q =>
         P.seqMap(
@@ -167,20 +167,20 @@ export const QUERY_LANGUAGE = P.createLanguage<QueryLanguageTypes>({
             P.whitespace,
             q.sortField.sepBy1(P.string(",").trim(P.optWhitespace)),
             (sort, _1, fields) => {
-                return { type: "sort", fields } as SortByStep;
+                return { type: "sort", fields } satisfies SortByStep;
             }
         ).desc("SORT field [ASC/DESC]"),
     limitClause: q =>
         P.seqMap(P.regexp(/LIMIT/i), P.whitespace, EXPRESSION.field, (limit, _1, field) => {
-            return { type: "limit", amount: field } as LimitStep;
+            return { type: "limit", amount: field } satisfies LimitStep;
         }).desc("LIMIT <value>"),
     flattenClause: q =>
         P.seqMap(P.regexp(/FLATTEN/i).skip(P.whitespace), q.namedField, (_, field) => {
-            return { type: "flatten", field } as FlattenStep;
+            return { type: "flatten", field } satisfies FlattenStep;
         }).desc("FLATTEN <value> [AS <name>]"),
     groupByClause: q =>
         P.seqMap(P.regexp(/GROUP BY/i).skip(P.whitespace), q.namedField, (_, field) => {
-            return { type: "group", field } as GroupStep;
+            return { type: "group", field } satisfies GroupStep;
         }).desc("GROUP BY <value> [AS <name>]"),
     // Full query parsing.
     clause: q => P.alt(q.fromClause, q.whereClause, q.sortByClause, q.limitClause, q.groupByClause, q.flattenClause),
