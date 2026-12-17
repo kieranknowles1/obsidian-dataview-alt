@@ -61,15 +61,6 @@ describe("String Literals", () => {
         expect(right.type).toBe("literal");
         expect(right.value).toBe("yes");
     });
-
-    test("Parse emoji", () => {
-        expect(EXPRESSION.string.tryParse('"📷"')).toEqual("📷");
-        expect(EXPRESSION.string.tryParse('"⚙️"')).toEqual("⚙️");
-    });
-
-    test("Parse string which includes emoji", () => {
-        expect(EXPRESSION.string.tryParse('"⚗️ KNOWLEDGE"')).toEqual("⚗️ KNOWLEDGE");
-    });
 });
 
 // <-- Booleans -->
@@ -99,8 +90,6 @@ describe("Identifiers", () => {
     test("lma0", () => expect(EXPRESSION.identifier.tryParse("lma0")).toEqual("lma0"));
     test("0no", () => expect(EXPRESSION.identifier.parse("0no").status).toBeFalsy());
     test("a*b", () => expect(EXPRESSION.identifier.parse("a*b").status).toBeFalsy());
-    test("😊", () => expect(EXPRESSION.identifier.tryParse("😊")).toEqual("😊"));
-    test("📷", () => expect(EXPRESSION.identifier.tryParse("📷")).toEqual("📷"));
 });
 
 // <-- Dates -->

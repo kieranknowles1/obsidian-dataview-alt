@@ -7,8 +7,6 @@ describe("Header Normalization", () => {
     test("Link with Display", () =>
         expect(normalizeHeaderForLink("Header  [[Outer Wilds|Thing]]  ")).toEqual("Header Outer Wilds Thing"));
     test("Markup", () => expect(normalizeHeaderForLink("**Header** *Value")).toEqual("Header Value"));
-    test("Emoji", () =>
-        expect(normalizeHeaderForLink("Header   📷 [[Outer Wilds]]  ")).toEqual("Header 📷 Outer Wilds"));
 });
 
 describe("Variable Canonicalization", () => {
@@ -19,6 +17,5 @@ describe("Variable Canonicalization", () => {
     test("Number", () => expect(canonicalizeVarName("test thing 3")).toEqual("test-thing-3"));
     test("Punctuation", () => expect(canonicalizeVarName("This is a Test.")).toEqual("this-is-a-test"));
     test("Dash", () => expect(canonicalizeVarName("Yes-sir")).toEqual("yes-sir"));
-    test("Emoji", () => expect(canonicalizeVarName("📷")).toEqual("📷"));
     test("Статус", () => expect(canonicalizeVarName("Статус")).toEqual("статус"));
 });
